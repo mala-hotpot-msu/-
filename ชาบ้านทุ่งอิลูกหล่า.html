@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ชาบ้านทุ่งอิลูกหล่า</title>
+<meta name="claude:search" content="ระบบ POS สำหรับร้านคาเฟ่ มีหน้าเมนูพร้อมราคา ตะกร้าและชำระเงิน และโหมดแอดมินแสดงยอดขายพร้อมกราฟ พื้นหลังสีขาว แถบบนสีดำ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#111;--bar:#e8e0f4;--barfg:#3d2c63;--line:#e5e5e5;--card:#fafafa;--acc:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif}
+header{background:var(--bar);color:var(--barfg);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;position:sticky;top:0}
+header h1{font-size:20px;margin:0;display:flex;align-items:center;gap:10px}.logo{width:46px;height:46px;flex:none}
+.tabs button{background:none;border:1px solid #6b4fa8;color:#2b1a4d;padding:8px 14px;border-radius:8px;margin-left:6px;cursor:pointer;font:inherit}
+.tabs button.on{background:#4b2e83;color:#fff;border-color:#4b2e83}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.pos{display:grid;grid-template-columns:1fr 320px;gap:20px}
+@media(max-width:800px){.pos{grid-template-columns:1fr}}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cats button{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:20px;cursor:pointer;font:inherit}
+.cats button.on{background:#000;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;cursor:pointer;text-align:left;font:inherit}
+.item:active{transform:scale(.97)}
+.item b{display:block;margin-bottom:6px}.pic{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px}.pic svg{width:100%;height:84px;display:block}
+.item span{color:#555}
+.cart{border:1px solid var(--line);border-radius:12px;padding:16px;height:fit-content}
+.cart h2{margin:0 0 10px;font-size:18px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);gap:6px}
+.row button{border:1px solid var(--line);background:#fff;width:26px;height:26px;border-radius:6px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:14px 0}
+.pay{width:100%;background:#000;color:#fff;border:0;padding:12px;border-radius:10px;font:inherit;font-size:16px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat small{color:#666}.stat div{font-size:26px;font-weight:700}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid var(--line)}
+.hide{display:none}
+#login{max-width:320px;margin:60px auto;text-align:center}
+#login input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:10px 0;font:inherit}
+</style>
+</head>
+<body>
+<header><h1><svg class='logo' viewBox='0 0 64 64' role='img' aria-label='ชากลางทุ่งนา'><defs><linearGradient id='lgSky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffd9a0'/><stop offset='1' stop-color='#fff1c9'/></linearGradient><linearGradient id='lgField' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a5d65e'/><stop offset='1' stop-color='#5fa83a'/></linearGradient><clipPath id='lgClip'><circle cx='32' cy='32' r='31'/></clipPath></defs><g clip-path='url(#lgClip)'><rect width='64' height='64' fill='url(#lgSky)'/><circle cx='46' cy='22' r='8' fill='#ffb347'/><circle cx='46' cy='22' r='11' fill='#ffb347' opacity='.25'/><path d='M0 40L12 28l10 9 12-13 12 12 8-6 10 10v13H0z' fill='#a9c9a0'/><path d='M0 42l14-9 12 8 14-9 24 12v20H0z' fill='#7fae8a'/><rect y='40' width='64' height='24' fill='url(#lgField)'/><path d='M0 45q32-5 64 0M0 51q32-5 64 0M0 58q32-5 64 0' fill='none' stroke='#4f9a32' stroke-width='1.3'/><path d='M6 44v-4M10 44v-5M14 45v-4M50 44v-5M54 44v-4M58 45v-5' stroke='#d8c25a' stroke-width='1.3' stroke-linecap='round'/><ellipse cx='32' cy='57' rx='15' ry='3.2' fill='#fff' stroke='#c9c1b5'/><path d='M43 42h2.5a4 4 0 0 1 0 8H42' fill='none' stroke='#e9e3d8' stroke-width='3'/><path d='M21 41h22v5a11 11 0 0 1-11 11 11 11 0 0 1-11-11z' fill='#fff' stroke='#c9c1b5' stroke-width='1.2'/><ellipse cx='32' cy='41' rx='11' ry='3' fill='#fff' stroke='#c9c1b5' stroke-width='1.2'/><ellipse cx='32' cy='41.3' rx='9.2' ry='2.2' fill='#c0612b'/><path d='M28 36c-2.5-3 2.5-4 0-8M36 36c-2.5-3 2.5-4 0-8' fill='none' stroke='#fff' stroke-width='1.8' stroke-linecap='round' opacity='.9'/></g><circle cx='32' cy='32' r='31' fill='none' stroke='#4b2e83' stroke-width='2'/></svg>ชาบ้านทุ่งอิลูกหล่า</h1>
+<div class="tabs"><button id="tPos" class="on">ขายหน้าร้าน</button><button id="tAdm">โหมดแอดมิน</button></div></header>
+<main>
+<section id="vPos" class="pos">
+ <div><div class="cats" id="cats"></div><div class="grid" id="grid"></div></div>
+ <div class="cart"><h2>ออเดอร์</h2><div id="lines"></div>
+ <div class="total"><span>รวม</span><span id="sum">฿0</span></div>
+ <button class="pay" id="pay">ชำระเงิน</button></div>
+</section>
+<section id="vLogin" class="hide"><div id="login"><h2>เข้าสู่โหมดแอดมิน</h2>
+<input id="pw" type="password" placeholder="รหัสผ่าน (ตัวอย่าง: 1234)"><button class="pay" id="go">เข้าสู่ระบบ</button><p id="err" style="color:#b00"></p></div></section>
+<section id="vAdm" class="hide">
+ <div class="cards"><div class="stat"><small>ยอดขายวันนี้</small><div id="sToday">฿0</div></div>
+ <div class="stat"><small>จำนวนออเดอร์วันนี้</small><div id="sOrd">0</div></div>
+ <div class="stat"><small>ยอดขาย 7 วัน</small><div id="sWeek">฿0</div></div></div>
+ <div class="panel"><h3>กราฟยอดขาย 7 วันล่าสุด</h3><svg id="chart" viewBox="0 0 640 260" width="100%"></svg></div>
+ <div class="panel"><h3>เมนูขายดี</h3><table id="top"></table></div>
+ <div class="panel"><h3>ออเดอร์ล่าสุด</h3><p style="color:#777;margin:0 0 8px;font-size:13px">ข้อมูลเก็บในฐานข้อมูล SQLite บนเบราว์เซอร์เครื่องนี้</p><table id="orders"></table></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-asm.js"></script>
+<script>
+const MENU=[
+{n:"เอสเปรสโซ่",p:55,c:"กาแฟ"},{n:"อเมริกาโน่",p:60,c:"กาแฟ"},{n:"ลาเต้",p:70,c:"กาแฟ"},{n:"คาปูชิโน่",p:70,c:"กาแฟ"},{n:"มอคค่า",p:75,c:"กาแฟ"},
+{n:"ชาไทย",p:55,c:"ชา/อื่นๆ"},{n:"ชาเขียวนม",p:65,c:"ชา/อื่นๆ"},{n:"โกโก้เย็น",p:65,c:"ชา/อื่นๆ"},{n:"น้ำส้มคั้น",p:60,c:"ชา/อื่นๆ"},{n:"ชาดำเย็น",p:50,c:"ชา/อื่นๆ"},{n:"ชามะนาว",p:55,c:"ชา/อื่นๆ"},{n:"ชาพีช",p:65,c:"ชา/อื่นๆ"},{n:"ชาอัญชันมะนาว",p:60,c:"ชา/อื่นๆ"},{n:"ชานมไข่มุก",p:65,c:"ชา/อื่นๆ"},{n:"มัทฉะลาเต้",p:75,c:"ชา/อื่นๆ"},{n:"ชาเขียวร้อน",p:50,c:"ชา/อื่นๆ"},{n:"อเมริกาโน่เย็น",p:65,c:"กาแฟ"},{n:"ลาเต้เย็น",p:75,c:"กาแฟ"},{n:"คาราเมลมัคคิอาโต้",p:85,c:"กาแฟ"},{n:"มอคค่าเย็น",p:80,c:"กาแฟ"},{n:"แฟลตไวท์",p:75,c:"กาแฟ"},{n:"ชาลิ้นจี่",p:65,c:"ชา/อื่นๆ"},{n:"ชาเขียวมะนาว",p:60,c:"ชา/อื่นๆ"},{n:"ชาส้ม",p:60,c:"ชา/อื่นๆ"},{n:"นมชมพู",p:55,c:"ชา/อื่นๆ"},{n:"ช็อกโกแลตเย็น",p:70,c:"ชา/อื่นๆ"},{n:"สตรอว์เบอร์รี่โซดา",p:65,c:"ชา/อื่นๆ"},{n:"บลูเลมอนโซดา",p:60,c:"ชา/อื่นๆ"},{n:"แตงโมปั่น",p:60,c:"ชา/อื่นๆ"},{n:"มะม่วงปั่น",p:65,c:"ชา/อื่นๆ"},{n:"คาปูชิโน่เย็น",p:75,c:"กาแฟ"},{n:"ส้มอเมริกาโน่",p:75,c:"กาแฟ"},{n:"ดับเบิ้ลเอสเปรสโซ่",p:70,c:"กาแฟ"},{n:"มัคคิอาโต้",p:65,c:"กาแฟ"},{n:"คอร์ตาโด้",p:70,c:"กาแฟ"},{n:"ดริปกาแฟ",p:75,c:"กาแฟ"},{n:"ลาเต้คาราเมล",p:80,c:"กาแฟ"},{n:"วานิลลาลาเต้",p:80,c:"กาแฟ"},{n:"เฮเซลนัทลาเต้",p:80,c:"กาแฟ"},{n:"ไวท์มอคค่า",p:85,c:"กาแฟ"},{n:"เอสเปรสโซ่เย็น",p:60,c:"กาแฟ"},{n:"โคลด์บรูว์",p:80,c:"กาแฟ"},{n:"โคลด์บรูว์นมสด",p:85,c:"กาแฟ"},{n:"เอสเปรสโซ่โทนิค",p:85,c:"กาแฟ"},{n:"กาแฟมะพร้าว",p:85,c:"กาแฟ"},{n:"กาแฟน้ำผึ้ง",p:70,c:"กาแฟ"},{n:"เฮเซลนัทลาเต้เย็น",p:85,c:"กาแฟ"},{n:"มัทฉะร้อน",p:70,c:"ชา/อื่นๆ"},{n:"โกโก้ร้อน",p:60,c:"ชา/อื่นๆ"},{n:"ชามะลิร้อน",p:50,c:"ชา/อื่นๆ"},{n:"ชาเก๊กฮวย",p:50,c:"ชา/อื่นๆ"},{n:"น้ำผึ้งมะนาวโซดา",p:65,c:"ชา/อื่นๆ"},{n:"แอปเปิลโซดา",p:60,c:"ชา/อื่นๆ"},{n:"พีชโซดา",p:60,c:"ชา/อื่นๆ"},{n:"สตรอว์เบอร์รี่ปั่น",p:70,c:"ชา/อื่นๆ"},{n:"น้ำมะพร้าวปั่น",p:65,c:"ชา/อื่นๆ"},
+{n:"ครัวซองต์",p:65,c:"เบเกอรี่"},{n:"บราวนี่",p:55,c:"เบเกอรี่"},{n:"ชีสเค้ก",p:95,c:"เบเกอรี่"},{n:"คุกกี้",p:35,c:"เบเกอรี่"},{n:"ครัวซองต์ช็อกโกแลต",p:75,c:"เบเกอรี่"},{n:"มัฟฟินบลูเบอร์รี่",p:50,c:"เบเกอรี่"},{n:"โดนัทสตรอว์เบอร์รี่",p:40,c:"เบเกอรี่"},{n:"ขนมปังเนยนม",p:59,c:"เบเกอรี่"},{n:"สโคน",p:55,c:"เบเกอรี่"},{n:"ครัวซองต์อัลมอนด์",p:80,c:"เบเกอรี่"},{n:"เค้กช็อกโกแลต",p:90,c:"เบเกอรี่"},{n:"เค้กสตรอว์เบอร์รี่",p:95,c:"เบเกอรี่"},{n:"เรดเวลเวท",p:95,c:"เบเกอรี่"},{n:"ทีรามิสุ",p:99,c:"เบเกอรี่"},{n:"เค้กชาเขียว",p:95,c:"เบเกอรี่"},{n:"วาฟเฟิลน้ำผึ้ง",p:85,c:"เบเกอรี่"},{n:"แพนเค้ก",p:75,c:"เบเกอรี่"},{n:"มาการอง",p:45,c:"เบเกอรี่"},{n:"คัพเค้กวานิลลา",p:50,c:"เบเกอรี่"},{n:"ขนมปังกระเทียม",p:55,c:"เบเกอรี่"}];
+const $=id=>document.getElementById(id);
+let cat="ทั้งหมด",cart={},orders=[],admin=false;
+// ข้อมูลยอดขายเก็บใน SQLite (ดูท้ายไฟล์)
+const day=d=>{const x=new Date();x.setDate(x.getDate()-d);return x.toDateString()};
+
+const IC={"เอสเปรสโซ่":["hot","#4b2e1e"],"อเมริกาโน่":["hot","#3b2418"],"ลาเต้":["hot","#c8a27a"],"คาปูชิโน่":["hot","#b98b5e"],"มอคค่า":["hot","#6b4130"],"ชาไทย":["ice","#e07a2f"],"ชาเขียวนม":["ice","#9bbf6a"],"โกโก้เย็น":["ice","#6b3f2a"],"น้ำส้มคั้น":["ice","#f6a623"],"ครัวซองต์":["cro"],"บราวนี่":["bro"],"ชีสเค้ก":["che"],"คุกกี้":["cok"],"สโคน":["cok"],"ครัวซองต์ช็อกโกแลต":["cro"],"มัฟฟินบลูเบอร์รี่":["muf"],"โดนัทสตรอว์เบอร์รี่":["don"],"ขนมปังเนยนม":["toa"],"ชาดำเย็น":["ice","#7a3b1e"],"ชามะนาว":["ice","#e8c547"],"ชาพีช":["ice","#f4a58a"],"ชาอัญชันมะนาว":["ice","#7b5bd1"],"ชานมไข่มุก":["ice","#b88a5a"],"มัทฉะลาเต้":["ice","#7fa650"],"ชาเขียวร้อน":["hot","#b5c77a"],"คาปูชิโน่เย็น":["ice","#b98b5e"],"ส้มอเมริกาโน่":["ice","#8a4a1c"],"ดับเบิ้ลเอสเปรสโซ่":["hot","#3a2015"],"มัคคิอาโต้":["hot","#4b2e1e"],"คอร์ตาโด้":["hot","#8a5a3c"],"ดริปกาแฟ":["hot","#3b2418"],"ลาเต้คาราเมล":["hot","#c28d5a"],"วานิลลาลาเต้":["hot","#cfa77a"],"เฮเซลนัทลาเต้":["hot","#b88555"],"ไวท์มอคค่า":["hot","#d9bf9c"],"เอสเปรสโซ่เย็น":["ice","#3a2015"],"โคลด์บรูว์":["ice","#2a1a12"],"โคลด์บรูว์นมสด":["ice","#6b4a35"],"เอสเปรสโซ่โทนิค":["ice","#3b2418"],"กาแฟมะพร้าว":["ice","#c9b08a"],"กาแฟน้ำผึ้ง":["ice","#b9824a"],"เฮเซลนัทลาเต้เย็น":["ice","#b88555"],"มัทฉะร้อน":["hot","#7fa650"],"โกโก้ร้อน":["hot","#5a3325"],"ชามะลิร้อน":["hot","#e6d38a"],"ชาเก๊กฮวย":["ice","#f0d56a"],"น้ำผึ้งมะนาวโซดา":["ice","#f0c43c"],"แอปเปิลโซดา":["ice","#9ccf4d"],"พีชโซดา":["ice","#f7a58b"],"สตรอว์เบอร์รี่ปั่น":["ice","#f48fb1"],"น้ำมะพร้าวปั่น":["ice","#dfe9d8"],"ครัวซองต์อัลมอนด์":["cro"],"เค้กช็อกโกแลต":["cak","#4a2c1a"],"เค้กสตรอว์เบอร์รี่":["cak","#f48fb1"],"เรดเวลเวท":["cak","#b3202e"],"ทีรามิสุ":["cak","#c9a070"],"เค้กชาเขียว":["cak","#8fb05c"],"วาฟเฟิลน้ำผึ้ง":["wf"],"แพนเค้ก":["pc"],"มาการอง":["mc"],"คัพเค้กวานิลลา":["muf"],"ขนมปังกระเทียม":["toa"],"อเมริกาโน่เย็น":["ice","#3b2418"],"ลาเต้เย็น":["ice","#c8a27a"],"คาราเมลมัคคิอาโต้":["ice","#b9824a"],"มอคค่าเย็น":["ice","#6b4130"],"แฟลตไวท์":["hot","#b98b5e"],"ชาลิ้นจี่":["ice","#f2c7c0"],"ชาเขียวมะนาว":["ice","#b5d36a"],"ชาส้ม":["ice","#f08a24"],"นมชมพู":["ice","#f5a6c8"],"ช็อกโกแลตเย็น":["ice","#5a3325"],"สตรอว์เบอร์รี่โซดา":["ice","#e8445a"],"บลูเลมอนโซดา":["ice","#3a8fdc"],"แตงโมปั่น":["ice","#f2566b"],"มะม่วงปั่น":["ice","#f5b83a"]};
+const sh=(h,a)=>'#'+[1,3,5].map(i=>{let v=parseInt(h.substr(i,2),16);v=Math.max(0,Math.min(255,Math.round(v+(a>0?(255-v)*a:v*a))));return v.toString(16).padStart(2,'0')}).join('');
+const TOP={'มัคคิอาโต้':'foam','คอร์ตาโด้':'foam','ลาเต้คาราเมล':'foam','วานิลลาลาเต้':'foam','เฮเซลนัทลาเต้':'foam','ไวท์มอคค่า':'foam','โคลด์บรูว์นมสด':'foam','กาแฟมะพร้าว':'foam','เฮเซลนัทลาเต้เย็น':'foam','เอสเปรสโซ่โทนิค':'lemon','คาปูชิโน่เย็น':'foam','ส้มอเมริกาโน่':'orange','มัทฉะร้อน':'foam','โกโก้ร้อน':'foam','น้ำผึ้งมะนาวโซดา':'lemon','พีชโซดา':'mint','สตรอว์เบอร์รี่ปั่น':'cream','ชามะนาว':'lemon','ชาเขียวมะนาว':'lemon','บลูเลมอนโซดา':'lemon','ชาอัญชันมะนาว':'lemon','น้ำส้มคั้น':'orange','ชาส้ม':'orange','ชานมไข่มุก':'boba','มัทฉะลาเต้':'foam','ลาเต้เย็น':'foam','ลาเต้':'foam','คาปูชิโน่':'foam','มอคค่า':'foam','แฟลตไวท์':'foam','โกโก้เย็น':'cream','มอคค่าเย็น':'cream','คาราเมลมัคคิอาโต้':'cream','ช็อกโกแลตเย็น':'cream','ชาพีช':'mint','สตรอว์เบอร์รี่โซดา':'mint'};
+function drink(k,c,n){
+ const T=TOP[n]||'',h='x'+[...n].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7),L=sh(c,.3),D=sh(c,-.3);
+ let s=`<defs><linearGradient id='${h}l' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${L}'/><stop offset='1' stop-color='${D}'/></linearGradient><linearGradient id='${h}w' x1='0' x2='1'><stop offset='0' stop-color='#fff'/><stop offset='.6' stop-color='#eee'/><stop offset='1' stop-color='#cfcfcf'/></linearGradient><clipPath id='${h}c'><path d='M23 20h34l-4 48a4 4 0 0 1-4 4H31a4 4 0 0 1-4-4z'/></clipPath></defs>`;
+ if(k=='hot'){
+  s+=`<ellipse cx='40' cy='71' rx='29' ry='4' fill='#000' opacity='.1'/><ellipse cx='40' cy='69' rx='28' ry='4' fill='#f2f2f2' stroke='#bbb'/><path d='M63 38h4a6 6 0 0 1 0 14h-6' fill='none' stroke='#c4c4c4' stroke-width='3.5'/><path d='M16 34h48v10a24 22 0 0 1-24 22 24 22 0 0 1-24-22z' fill='url(#${h}w)' stroke='#aaa' stroke-width='1.5'/><ellipse cx='40' cy='34' rx='24' ry='6.5' fill='#fff' stroke='#aaa' stroke-width='1.5'/><ellipse cx='40' cy='34.5' rx='21' ry='5' fill='${c}'/>`;
+  if(T=='foam')s+=`<ellipse cx='40' cy='34.5' rx='17' ry='3.8' fill='${sh(c,.55)}'/><path d='M40 37c-5-3-6-5-3.5-5.5 2-.4 3 1 3.5 1.5.5-.5 1.5-1.9 3.5-1.5 2.5.5 1.5 2.5-3.5 5.5z' fill='${c}' opacity='.75'/>`;
+  else s+=`<ellipse cx='34' cy='33' rx='8' ry='1.6' fill='#fff' opacity='.25'/>`;
+  s+=`<path d='M32 24c-3-4 3-5 0-10M44 24c-3-4 3-5 0-10' fill='none' stroke='#bbb' stroke-width='2' stroke-linecap='round'/>`;
+ }else{
+  s+=`<ellipse cx='40' cy='74' rx='18' ry='2.5' fill='#000' opacity='.12'/><path d='M50 4L44 46' stroke='#e0434f' stroke-width='3.5' stroke-linecap='round'/><g clip-path='url(#${h}c)'><rect x='20' y='${T=='foam'?30:25}' width='42' height='50' fill='url(#${h}l)' opacity='.95'/>`;
+  if(T=='foam')s+=`<rect x='20' y='22' width='42' height='9' fill='${sh(c,.7)}'/>`;
+  if(T=='boba')s+=[[31,66],[38,68],[45,66],[34,62],[42,62],[49,62]].map(p=>`<circle cx='${p[0]}' cy='${p[1]}' r='3.2' fill='#2b1a14'/>`).join('');
+  else s+=`<rect x='30' y='33' width='11' height='11' rx='2.5' transform='rotate(-12 35 38)' fill='#fff' opacity='.35' stroke='#fff' stroke-opacity='.7'/><rect x='41' y='44' width='11' height='11' rx='2.5' transform='rotate(10 46 49)' fill='#fff' opacity='.3' stroke='#fff' stroke-opacity='.7'/><rect x='32' y='53' width='10' height='10' rx='2.5' transform='rotate(-6 37 58)' fill='#fff' opacity='.3' stroke='#fff' stroke-opacity='.7'/>`;
+  s+=`</g><path d='M23 20h34l-4 48a4 4 0 0 1-4 4H31a4 4 0 0 1-4-4z' fill='#fff' fill-opacity='.12' stroke='#8a97a3' stroke-width='1.6'/><path d='M30 26l2 38' stroke='#fff' stroke-width='3' stroke-linecap='round' opacity='.55'/>`;
+  if(T=='cream')s+=`<path d='M26 21c-1-8 8-11 14-8 6-4 14 0 14 8z' fill='#fff' stroke='#e3dccf'/>`;
+  if(T=='lemon'||T=='orange'){const f=T=='lemon'?['#f9e45b','#d6b800','#fff6a8']:['#f7a23b','#d67a10','#ffd08a'];s+=`<g transform='translate(58 20)'><circle r='8' fill='${f[0]}' stroke='${f[1]}' stroke-width='1.5'/><path d='M0-6v12M-5-3l10 6M5-3l-10 6' stroke='${f[2]}' stroke-width='1.2'/></g>`}
+  if(T=='mint')s+=`<ellipse cx='34' cy='16' rx='5' ry='3' transform='rotate(-30 34 16)' fill='#4caf50'/><ellipse cx='42' cy='14' rx='5' ry='3' transform='rotate(25 42 14)' fill='#388e3c'/>`;
+ }
+ return `<svg viewBox='0 0 80 80' role='img' aria-label='${n}'>${s}</svg>`}
+function ico(n){const [k,c]=IC[n]||["cok"];if(k=='ice'||k=='hot')return drink(k,c,n);let s="";
+ if(k=="hot")s=`<path d="M22 34h34v14a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M24 36h30v6a12 12 0 0 1-12 0h-6a12 12 0 0 1-12 0z" fill="${c}"/><path d="M56 38h4a6 6 0 0 1 0 12h-5" fill="none" stroke="#111" stroke-width="2.5"/><ellipse cx="39" cy="68" rx="24" ry="3" fill="#ddd"/><path d="M32 26c-4-5 4-7 0-12M42 26c-4-5 4-7 0-12" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round"/>`;
+ else if(k=="ice")s=`<path d="M52 6l-4 22" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M24 20h32l-4 46a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4z" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M26.6 32h26.8l-3.1 33a2 2 0 0 1-2 2H31.7a2 2 0 0 1-2-2z" fill="${c}"/><rect x="32" y="36" width="9" height="9" rx="2" fill="#fff" opacity=".6"/><rect x="42" y="46" width="9" height="9" rx="2" fill="#fff" opacity=".6"/>`;
+ else if(k=="cro")s=`<path d="M8 54c4-22 20-32 32-32s28 10 32 32c-6 4-10-4-16-6-6 6-10 6-16 6s-10 0-16-6c-6 2-10 10-16 6z" fill="#d9902f" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 28l6 20M40 22v28M52 28l-6 20" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ else if(k=="bro")s=`<path d="M14 36l12-14h40v30l-12 14H14z" fill="#4a2c1a" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 36h40v30M54 36l12-14" fill="none" stroke="#111" stroke-width="2.5"/><path d="M18 40h32v8H18z" fill="#6b4130"/><circle cx="28" cy="58" r="3" fill="#fff" opacity=".5"/><circle cx="42" cy="56" r="3" fill="#fff" opacity=".5"/>`;
+ else if(k=="che")s=`<path d="M8 56L56 28l16 12v18H8z" fill="#f7e08a" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 56L56 28l16 12-48 20z" fill="#fff3b8" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 62h64v6H8z" fill="#c98a4b" stroke="#111" stroke-width="2.5"/><circle cx="48" cy="38" r="5" fill="#d8323a"/>`;
+ else if(k=="cak")s=`<path d='M8 56L56 28l16 12v18H8z' fill='${c}' stroke='#111' stroke-width='2.5' stroke-linejoin='round'/><path d='M8 56L56 28l16 12-48 20z' fill='${sh(c,.4)}' stroke='#111' stroke-width='2.5' stroke-linejoin='round'/><path d='M8 62h64v6H8z' fill='#c98a4b' stroke='#111' stroke-width='2.5'/><circle cx='46' cy='36' r='5' fill='#d8323a'/>`;
+ else if(k=="wf")s=`<rect x='14' y='26' width='52' height='36' rx='6' fill='#e0a95a' stroke='#111' stroke-width='2.5'/><path d='M27 26v36M40 26v36M53 26v36M14 38h52M14 50h52' stroke='#b9792f' stroke-width='2'/><rect x='32' y='34' width='16' height='10' rx='2' fill='#ffe680' stroke='#111' stroke-width='1.5'/>`;
+ else if(k=="pc")s=`<path d='M12 58v-8a28 8 0 0 1 56 0v8a28 8 0 0 1-56 0z' fill='#e8b86f' stroke='#111' stroke-width='2.5'/><path d='M14 46v-8a26 8 0 0 1 52 0v8a26 8 0 0 1-52 0z' fill='#eec47e' stroke='#111' stroke-width='2.5'/><path d='M16 34v-8a24 8 0 0 1 48 0v8a24 8 0 0 1-48 0z' fill='#f2cf8e' stroke='#111' stroke-width='2.5'/><rect x='33' y='18' width='14' height='8' rx='2' fill='#ffe680' stroke='#111' stroke-width='1.5'/><path d='M24 30c4 6 4 12 6 8s4 6 8 0 6 8 10 0 8 4 10-8' fill='none' stroke='#b5651d' stroke-width='3' stroke-linecap='round'/>`;
+ else if(k=="mc")s=`<ellipse cx='40' cy='52' rx='26' ry='10' fill='#f4a6c0' stroke='#111' stroke-width='2.5'/><rect x='16' y='40' width='48' height='8' rx='3' fill='#fff' stroke='#111' stroke-width='2'/><path d='M14 40a26 16 0 0 1 52 0z' fill='#f7b8cf' stroke='#111' stroke-width='2.5'/>`;
+ else if(k=="muf")s=`<path d="M20 44h40l-5 24H25z" fill="#c9a06a" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 44a24 20 0 0 1 48 0z" fill="#8a5a3c" stroke="#111" stroke-width="2.5"/><circle cx="32" cy="34" r="3" fill="#3b4aa0"/><circle cx="46" cy="30" r="3" fill="#3b4aa0"/><circle cx="52" cy="38" r="3" fill="#3b4aa0"/>`;
+ else if(k=="don")s=`<circle cx="40" cy="40" r="28" fill="#e9b97a" stroke="#111" stroke-width="2.5"/><circle cx="40" cy="40" r="24" fill="#f4a6c0"/><circle cx="40" cy="40" r="9" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M26 30l4 3M52 28l-3 4M56 46l-4-2M30 52l4-3M44 22v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+ else if(k=="toa")s=`<path d="M18 30a10 10 0 0 1 10-12h24a10 10 0 0 1 10 12v4h-2v30H20V34h-2z" fill="#e8c27a" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><rect x="30" y="38" width="20" height="14" rx="3" fill="#ffe680" stroke="#111" stroke-width="2"/>`;
+ else s=`<circle cx="40" cy="42" r="28" fill="#e2b46b" stroke="#111" stroke-width="2.5"/><circle cx="30" cy="34" r="4" fill="#4a2c1a"/><circle cx="48" cy="32" r="4" fill="#4a2c1a"/><circle cx="52" cy="50" r="4" fill="#4a2c1a"/><circle cx="34" cy="54" r="4" fill="#4a2c1a"/><circle cx="42" cy="44" r="3" fill="#4a2c1a"/>`;
+ return `<svg viewBox="0 0 80 80" role="img" aria-label="${n}">${s}</svg>`}
+function drawMenu(){
+ const cs=["ทั้งหมด",...new Set(MENU.map(m=>m.c))];
+ $("cats").innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" data-c="${c}">${c}</button>`).join("");
+ $("grid").innerHTML=MENU.filter(m=>cat=="ทั้งหมด"||m.c==cat).map(m=>`<button class="item" data-n="${m.n}"><div class="pic">${ico(m.n)}</div><b>${m.n}</b><span>฿${m.p}</span></button>`).join("");
+}
+function drawCart(){
+ const ks=Object.keys(cart);let s=0;
+ $("lines").innerHTML=ks.length?ks.map(k=>{const m=MENU.find(x=>x.n==k),q=cart[k];s+=m.p*q;
+  return `<div class="row"><span>${k}</span><span><button data-d="${k}">−</button> ${q} <button data-u="${k}">+</button> ฿${m.p*q}</span></div>`}).join(""):'<p style="color:#888">ยังไม่มีรายการ</p>';
+ $("sum").textContent="฿"+s;return s;
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;drawMenu()}
+ if(t.dataset.n){cart[t.dataset.n]=(cart[t.dataset.n]||0)+1;drawCart()}
+ if(t.dataset.u){cart[t.dataset.u]++;drawCart()}
+ if(t.dataset.d){if(--cart[t.dataset.d]<=0)delete cart[t.dataset.d];drawCart()}
+});
+$("pay").onclick=()=>{const s=drawCart();if(!s)return;
+ saveOrder();cart={};drawCart();alert_("ชำระเงินแล้ว ฿"+s)};
+function alert_(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:12px 22px;border-radius:10px";document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function show(v){["vPos","vLogin","vAdm"].forEach(x=>$(x).classList.toggle("hide",x!=v));
+ $("tPos").classList.toggle("on",v=="vPos");$("tAdm").classList.toggle("on",v!="vPos")}
+$("tPos").onclick=()=>show("vPos");
+$("tAdm").onclick=()=>{if(admin){drawAdmin();show("vAdm")}else show("vLogin")};
+$("go").onclick=()=>{if($("pw").value=="1234"){admin=true;$("err").textContent="";drawAdmin();show("vAdm")}else $("err").textContent="รหัสผ่านไม่ถูกต้อง"};
+function drawAdminOld(){
+ const f=n=>"฿"+n.toLocaleString("th-TH");
+ const days=[...Array(7)].map((_,i)=>{const d=6-i;const k=day(d);const v=orders.filter(o=>o.t.toDateString()==k).reduce((a,o)=>a+o.total,0);
+  const dt=new Date();dt.setDate(dt.getDate()-d);return{l:dt.toLocaleDateString("th-TH",{weekday:"short"}),v}});
+ const td=orders.filter(o=>o.t.toDateString()==day(0));
+ $("sToday").textContent=f(td.reduce((a,o)=>a+o.total,0));$("sOrd").textContent=td.length;
+ $("sWeek").textContent=f(days.reduce((a,d)=>a+d.v,0));
+ const mx=Math.max(...days.map(d=>d.v),1),w=640/7;
+ $("chart").innerHTML=days.map((d,i)=>{const h=d.v/mx*190;
+  return `<rect x="${i*w+16}" y="${220-h}" width="${w-32}" height="${h}" rx="6" fill="#111"/><text x="${i*w+w/2}" y="${212-h}" text-anchor="middle" font-size="12" fill="#111">${d.v}</text><text x="${i*w+w/2}" y="244" text-anchor="middle" font-size="13" fill="#555">${d.l}</text>`}).join("")+'<line x1="0" x2="640" y1="220" y2="220" stroke="#ccc"/>';
+ $("orders").innerHTML="<tr><th>เวลา</th><th>จำนวนแก้ว/ชิ้น</th><th>ยอด</th></tr>"+orders.slice(-8).reverse().map(o=>`<tr><td>${o.t.toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"})}</td><td>${o.n}</td><td>${f(o.total)}</td></tr>`).join("");
+}
+const KEY='pos-sqlite-v1';let db=null;
+function q(sql,p){const r=db.exec(sql,p);return r.length?r[0].values:[]}
+function persist(){try{const u=db.export();let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));localStorage.setItem(KEY,btoa(b))}catch(e){}}
+function loadDb(){try{const b=localStorage.getItem(KEY);if(!b)return null;const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}catch(e){return null}}
+function addOrder(ts,items){const pr=k=>MENU.find(m=>m.n==k).p;const total=items.reduce((a,i)=>a+i[1]*pr(i[0]),0),qty=items.reduce((a,i)=>a+i[1],0);
+ db.run('INSERT INTO orders(ts,total,qty) VALUES(?,?,?)',[ts,total,qty]);const id=q('SELECT last_insert_rowid()')[0][0];
+ items.forEach(i=>db.run('INSERT INTO order_items(order_id,name,qty,price) VALUES(?,?,?,?)',[id,i[0],i[1],pr(i[0])]))}
+function saveOrder(){if(!db)return;addOrder(Date.now(),Object.entries(cart));persist()}
+function drawAdmin(){if(!db)return;
+ const f=n=>'฿'+Number(n).toLocaleString('th-TH');const t0=new Date();t0.setHours(0,0,0,0);const s0=t0.getTime();
+ const td=q('SELECT COALESCE(SUM(total),0),COUNT(*) FROM orders WHERE ts>=?',[s0])[0];
+ const wk=q('SELECT COALESCE(SUM(total),0) FROM orders WHERE ts>=?',[s0-6*864e5])[0][0];
+ $('sToday').textContent=f(td[0]);$('sOrd').textContent=td[1];$('sWeek').textContent=f(wk);
+ const days=[...Array(7)].map((_,i)=>{const a=s0-(6-i)*864e5;return{l:new Date(a).toLocaleDateString('th-TH',{weekday:'short'}),v:q('SELECT COALESCE(SUM(total),0) FROM orders WHERE ts>=? AND ts<?',[a,a+864e5])[0][0]}});
+ const mx=Math.max(...days.map(d=>d.v),1),w=640/7;
+ $('chart').innerHTML=days.map((d,i)=>{const h=d.v/mx*190;return `<rect x='${i*w+16}' y='${220-h}' width='${w-32}' height='${h}' rx='6' fill='#111'/><text x='${i*w+w/2}' y='${212-h}' text-anchor='middle' font-size='12' fill='#111'>${d.v}</text><text x='${i*w+w/2}' y='244' text-anchor='middle' font-size='13' fill='#555'>${d.l}</text>`}).join('')+"<line x1='0' x2='640' y1='220' y2='220' stroke='#ccc'/>";
+ $('top').innerHTML='<tr><th>เมนู</th><th>จำนวนที่ขาย</th><th>ยอด</th></tr>'+q('SELECT name,SUM(qty),SUM(qty*price) FROM order_items GROUP BY name ORDER BY SUM(qty) DESC LIMIT 5').map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${f(r[2])}</td></tr>`).join('');
+ $('orders').innerHTML='<tr><th>เวลา</th><th>จำนวนแก้ว/ชิ้น</th><th>ยอด</th></tr>'+q('SELECT ts,qty,total FROM orders ORDER BY ts DESC LIMIT 8').map(r=>`<tr><td>${new Date(r[0]).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</td><td>${r[1]}</td><td>${f(r[2])}</td></tr>`).join('')}
+initSqlJs().then(SQL=>{db=new SQL.Database(loadDb()||undefined);
+ db.run('CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT,ts INTEGER,total INTEGER,qty INTEGER);CREATE TABLE IF NOT EXISTS order_items(id INTEGER PRIMARY KEY AUTOINCREMENT,order_id INTEGER,name TEXT,qty INTEGER,price INTEGER)');
+ if(!q('SELECT COUNT(*) FROM orders')[0][0]){const t0=new Date();t0.setHours(0,0,0,0);
+  for(let d=1;d<=6;d++)for(let j=0;j<4+d%3;j++){const its=[...Array(1+j%3)].map(()=>[MENU[Math.floor(Math.random()*MENU.length)].n,1+Math.floor(Math.random()*2)]);addOrder(t0.getTime()-d*864e5+(9+j*2)*36e5,its)}}
+ persist();if(admin)drawAdmin()}).catch(()=>{});
+drawMenu();drawCart();
+</script>
+</body>
+</html>
