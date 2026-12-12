@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หมาล่า มมส. | รวมร้านหมาล่า มหาวิทยาลัยมหาสารคาม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #c0392b;
+      --primary-dark: #96281b;
+      --accent: #e67e22;
+      --bg: #fdf6f2;
+      --card-bg: #ffffff;
+      --text: #2d2420;
+      --muted: #7a6b63;
+      --border: #efe3dc;
+      --gold: #f1c40f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .pointer-events-none {
+      pointer-events: none;
+    }
+
+    /* Login Screen */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #b8291c 0%, #e66722 100%);
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .login-logo {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .login-card h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .login-card p.subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .role-btn {
+      background: #faf4f0;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .role-btn.active {
+      background: #fdecea;
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Main Header */
+    header {
+      background: linear-gradient(135deg, #b8291c 0%, #e66722 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(184, 41, 28, 0.22);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-btn h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .brand-btn p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* Search & Toolbar */
+    .feed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .feed-toolbar h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Trend #1 Banner */
+    .trend-hero {
+      background: linear-gradient(120deg, #b8291c 0%, #d35400 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(184, 41, 28, 0.25);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .trend-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(184, 41, 28, 0.32);
+    }
+
+    .trend-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-crown {
+      background: #f1c40f;
+      color: #3d2200;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .badge-zone {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .trend-hero h3 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .trend-hero p {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+
+    .trend-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: rgba(0, 0, 0, 0.24);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Shop Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      border-color: #e5b8ad;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .rank-tag {
+      background: #fdecea;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .zone-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .open-link {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Shop Detail View */
+    .back-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover {
+      background: #f5ebe6;
+    }
+
+    .detail-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .detail-header h2 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      border-radius: 14px;
+      margin: 16px 0;
+      background: #eee;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: #f6ede8;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #ebd9cf;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .star-picker {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+      color: #dcd3ce;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .star-btn.active {
+      color: var(--gold);
+    }
+
+    .star-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .spice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spice-btn {
+      background: #faf4f0;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .spice-btn.active {
+      background: #fdecea;
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Review List */
+    .reviewer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fdf3ee;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .review-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .role-pill {
+      background: #f0ebe8;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .own-pill {
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .spice-tag {
+      background: #fff3e6;
+      color: #d35400;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .delete-rv-btn {
+      background: none;
+      border: none;
+      color: #c0392b;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .delete-rv-btn:hover {
+      background: #fdecea;
+    }
+
+    .review-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2d2420;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. หน้าลงชื่อเข้าใช้งาน -->
+  <section id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-logo">🌶️</div>
+      <h1>หมาล่า มมส.</h1>
+      <p class="subtitle">ลงชื่อเข้าใช้งานเพื่อดูพิกัดและเขียนรีวิวร้านหมาล่ารอบ มมส.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginNameInput">ชื่อเล่น / ชื่อผู้ใช้งาน</label>
+          <input type="text" id="loginNameInput" class="form-control" placeholder="เช่น น้องนิสิต มมส. หรือ ชื่อเล่นของคุณ" required />
+        </div>
+
+        <div class="form-group">
+          <label>เลือกสถานะของคุณ</label>
+          <div class="role-grid" id="roleGrid">
+            <button type="button" class="role-btn active" data-action="select-role" data-role="🎓 นิสิต มมส.">
+              <span class="pointer-events-none">🎓 นิสิต มมส.</span>
+            </button>
+            <button type="button" class="role-btn" data-action="select-role" data-role="💼 บุคลากร">
+              <span class="pointer-events-none">💼 บุคลากร</span>
+            </button>
+            <button type="button" class="role-btn" data-action="select-role" data-role="🍜 บุคคลทั่วไป">
+              <span class="pointer-events-none">🍜 บุคคลทั่วไป</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full" style="margin-bottom: 10px;">
+          เข้าสู่หน้าเว็บรวมร้านหมาล่า →
+        </button>
+        <button type="button" class="btn-secondary btn-full" data-action="quick-login">
+          <span class="pointer-events-none">⚡ เข้าใช้งานด่วน (ไม่ระบุชื่อ)</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. หน้าหลักของเว็บไซต์ -->
+  <div id="appWrapper" class="hidden">
+    <header>
+      <div class="header-inner">
+        <button type="button" class="brand-btn" data-action="go-home">
+          <h1 class="pointer-events-none">🌶️ หมาล่า มมส.</h1>
+          <p class="pointer-events-none">รวมร้านหมาล่ายอดฮิต รอบมหาวิทยาลัยมหาสารคาม</p>
+        </button>
+
+        <div class="user-bar">
+          <span id="currentUserDisplay">🎓 นิสิต มมส.</span>
+          <button type="button" class="logout-btn" data-action="logout">🚪 เปลี่ยนชื่อ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- หน้าฟีดหลัก -->
+      <section id="feedView">
+        <div class="feed-toolbar">
+          <h2>🔥 จัดอันดับร้านหมาล่า มมส. (ตามจำนวนรีวิว)</h2>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ค้นหาชื่อร้านหมาล่า..." />
+          </div>
+        </div>
+
+        <div id="trendContainer"></div>
+        <div class="grid" id="shopGrid"></div>
+      </section>
+
+      <!-- หน้ารายละเอียดร้าน -->
+      <section id="shopView" class="hidden">
+        <button type="button" class="back-btn" data-action="go-home">← กลับหน้าฟีดรวมร้าน</button>
+
+        <div class="detail-card">
+          <div class="detail-header">
+            <div>
+              <span class="zone-text" id="detailZone">📍 ขามเรียง / มมส. ใหม่</span>
+              <h2 id="detailName">ชื่อร้าน</h2>
+              <p id="detailDesc" style="color: var(--muted); margin-top: 4px;"></p>
+            </div>
+            <div id="detailRatingSummary" style="font-size: 16px; font-weight: 600;"></div>
+          </div>
+
+          <iframe id="detailMap" class="map-frame" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <div class="action-row">
+            <a id="navLink" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+              📍 นำทางไปร้าน (Google Maps)
+            </a>
+            <button type="button" class="btn-secondary" data-action="copy-map">
+              📋 คัดลอกลิงก์แผนที่
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h3 style="margin-bottom: 10px;">✍️ เขียนรีวิวร้านนี้</h3>
+          <div class="reviewer-badge">
+            <span>กำลังรีวิวในชื่อ:</span>
+            <strong id="reviewingAsText">ผู้ใช้งาน</strong>
+          </div>
+
+          <form id="reviewForm">
+            <div class="form-group">
+              <label>ให้คะแนนความอร่อย</label>
+              <div class="star-picker" id="starPicker">
+                <button type="button" class="star-btn" data-action="pick-star" data-star="1">★</button>
+                <button type="button" class="star-btn" data-action="pick-star" data-star="2">★</button>
+                <button type="button" class="star-btn" data-action="pick-star" data-star="3">★</button>
+                <button type="button" class="star-btn" data-action="pick-star" data-star="4">★</button>
+                <button type="button" class="star-btn" data-action="pick-star" data-star="5">★</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>ระดับความเผ็ดชา</label>
+              <div class="spice-group" id="spiceGroup">
+                <button type="button" class="spice-btn" data-action="pick-spice" data-spice="เผ็ดน้อย">🌶️ เผ็ดน้อย</button>
+                <button type="button" class="spice-btn active" data-action="pick-spice" data-spice="เผ็ดกลาง">🌶️🌶️ เผ็ดกลาง</button>
+                <button type="button" class="spice-btn" data-action="pick-spice" data-spice="เผ็ดชาลิ้น">🌶️🌶️🌶️ เผ็ดชาลิ้น</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewText">ความคิดเห็น / เมนูแนะนำ</label>
+              <textarea id="reviewText" class="form-control" rows="3" placeholder="น้ำซุปเข้มข้นไหม ของสดเยอะหรือเปล่า เล่าให้เพื่อนๆ ฟังหน่อย..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">ส่งรีวิวขึ้นหน้าเว็บ</button>
+          </form>
+        </div>
+
+        <div class="detail-card">
+          <h3 style="margin-bottom: 8px;">💬 รีวิวจากลูกค้า (<span id="reviewCountTitle">0</span>)</h3>
+          <div id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">ข้อความแจ้งเตือน</div>
+
+  <script>
+    const SHOPS_DATA = [
+      {
+        id: 1,
+        name: "มาหาหมาล่า",
+        zone: "📍 ขามเรียง / มมส. ใหม่",
+        desc: "หมาล่าตักชั่งขีด น้ำซุปเข้มข้นหอมเครื่องเทศจีน วัตถุดิบหลากหลาย ราคานิสิต",
+        mapUrl: "https://maps.app.goo.gl/LpgsZc14BpLCQJfRA",
+        embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3830.7090846573296!2d103.26041158749696!3d16.235388926009133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a30f3ece86ed%3A0xb2f87a1d9dd35054!2z4Lih4Liy4Lir4Liy4Lir4Lih4LmI4Liy4Lil4LmI4LiyIE1haGEgTWFsYSDmnaXorr8g6bq76L6jICjguKrguLLguILguLIyKQ!5e0!3m2!1sen!2sth!4v1797070968264!5m2!1sen!2sth",
+        defaultReviews: [
+          { uid: "seed1", name: "เด็กหอขามเรียง", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดกลาง", text: "น้ำซุปกระดูกหมูผสมหมาล่าคือนัวมาก ฟองเต้าหู้ม้วนดีสุดๆ", date: "10 ธ.ค. 2569" },
+          { uid: "seed2", name: "สายกินดึก มมส.", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดชาลิ้น", text: "ของเติมตลอด สะอาด น้ำจิ้มปรุงเองได้ตามใจชอบ", date: "11 ธ.ค. 2569" },
+          { uid: "seed3", name: "นิสิตวิทยา", role: "🎓 นิสิต มมส.", star: 4, spice: "เผ็ดกลาง", text: "ราคาไม่แรง อิ่มกำลังดี ไปช่วงเย็นคนจะเยอะหน่อย", date: "12 ธ.ค. 2569" }
+        ]
+      },
+      {
+        id: 2,
+        name: "ละมุนลิ้น",
+        zone: "📍 ขามเรียง / มมส. ใหม่",
+        desc: "ซุปกระดูกหมูกลมกล่อมคู่ซุปหมาล่าเผ็ดชา น้ำจิ้มสูตรเด็ดปรุงได้ตามใจชอบ",
+        mapUrl: "https://maps.app.goo.gl/Ndo3wspLxAMxfmhd9",
+        embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d677.1373858808473!2d103.24316131765876!3d16.247793075678175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a3762eaa9dbb%3A0xcdbb798fb61b3472!2z4LiV4Lil4Liy4LiU4LmA4LiX4Lio4Lia4Liy4Lil4LiC4Liy4Lih4LmA4Lij4Li14Lii4LiH!5e0!3m2!1sen!2sth!4v1797071006199!5m2!1sen!2sth",
+        defaultReviews: [
+          { uid: "seed4", name: "Ploy_MSU", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดน้อย", text: "ซุปละมุนสมชื่อร้านเลยค่ะ ซดคล่องคอมาก หมูสามชั้นสไลซ์ดีงาม", date: "9 ธ.ค. 2569" },
+          { uid: "seed5", name: "ก้องภพ", role: "💼 บุคลากร", star: 5, spice: "เผ็ดกลาง", text: "ร้านประจำหลังเลิกเรียน น้ำจิ้มงาขาวเด็ดจริง", date: "11 ธ.ค. 2569" }
+        ]
+      },
+      {
+        id: 3,
+        name: "SOOD'S MALA",
+        zone: "📍 ขามเรียง / มมส. ใหม่",
+        desc: "ร้านหมาล่าบรรยากาศดี เครื่องแน่น ฟองเต้าหู้ม้วนและเส้นมันหนึบคือทีเด็ด",
+        mapUrl: "https://maps.app.goo.gl/uiJsPe8cZqNNq3WP8",
+        embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d569.3933746912877!2d103.2387648601227!3d16.250909154823105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a302a4207a17%3A0x182c5727b55fd81e!2sSOOD%20MALA!5e0!3m2!1sen!2sth!4v1797071051207!5m2!1sen!2sth",
+        defaultReviews: [
+          { uid: "seed6", name: "ตี๋เล็ก", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดชาลิ้น", text: "เส้นมันหนึบกับซุปหมาล่าน้ำข้นคือที่สุด แนะนำเลยครับ", date: "10 ธ.ค. 2569" }
+        ]
+      },
+      {
+        id: 4,
+        name: "19th ฉงเมาไท่ หม่าล่า",
+        zone: "📍 ขามเรียง / มมส. ใหม่",
+        desc: "สไตล์เสฉวนแท้ๆ หอมพริกฮวาเจียว เผ็ดชาถึงใจ เลือกระดับความเผ็ดได้",
+        mapUrl: "https://maps.app.goo.gl/TJG4TBxjaqqrpKWB7",
+        embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3830.6428695945724!2d103.25551047579474!3d16.238789634875594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a30b5ab3fa41%3A0x1601b81860cedc99!2zMTl0aCDguInguIfguYDguKHguLLguYTguJfguYgg4Lir4Lih4LmI4Liy4Lil4LmI4Liy!5e0!3m2!1sen!2sth!4v1797071084534!5m2!1sen!2sth",
+        defaultReviews: [
+          { uid: "seed7", name: "สายชาลิ้น", role: "🍜 บุคคลทั่วไป", star: 4, spice: "เผ็ดชาลิ้น", text: "พริกฮวาเจียวหอมสะใจมาก ใครชอบสไตล์เสฉวนแท้ๆ ต้องมาลอง", date: "8 ธ.ค. 2569" }
+        ]
+      },
+      {
+        id: 5,
+        name: "ร้านเต่าซ่า หม่าล่าทั่ง",
+        zone: "📍 ขามเรียง / มมส. ใหม่",
+        desc: "หม่าล่าทั่งสุดฮิตของชาว มมส. ซุปนัวเข้มข้น ของสดเติมตลอด อิ่มคุ้มสบายกระเป๋า",
+        mapUrl: "https://maps.app.goo.gl/AcexuAb7BpSL628S8",
+        embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3830.392816828008!2d103.23598407579408!3d16.251625734527483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a743298fd38b%3A0x790b7a58954bbb56!2z4Lij4LmJ4Liy4LiZ4LmA4LiV4LmI4Liy4LiL4LmI4LiyIOC4q-C4oeC5iOC4suC4peC5iOC4suC4l-C4seC5iOC4hw!5e0!3m2!1sen!2sth!4v1797071118681!5m2!1sen!2sth",
+        defaultReviews: [
+          { uid: "seed8", name: "เด็กบัญชี", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดกลาง", text: "ตักเพลินมาก ราคาน่ารัก เหมาะกับช่วงสิ้นเดือนสุดๆ", date: "9 ธ.ค. 2569" }
+        ]
+      }
+    ];
+
+    const memoryReviewsStore = {};
+    let currentUser = null;
+    let selectedRole = "🎓 นิสิต มมส.";
+    let currentShopId = null;
+    let selectedStar = 0;
+    let selectedSpice = "เผ็ดกลาง";
+
+    function getStorageItem(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setStorageItem(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function removeStorageItem(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    function loadReviews(shop) {
+      const key = "msu_mala_rv_v2_" + shop.id;
+      const saved = getStorageItem(key);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {}
+      }
+      if (!memoryReviewsStore[key]) {
+        memoryReviewsStore[key] = shop.defaultReviews.map(r => ({ ...r }));
+        setStorageItem(key, JSON.stringify(memoryReviewsStore[key]));
+      }
+      return memoryReviewsStore[key];
+    }
+
+    function saveReviews(shopId, reviews) {
+      const key = "msu_mala_rv_v2_" + shopId;
+      memoryReviewsStore[key] = reviews;
+      setStorageItem(key, JSON.stringify(reviews));
+    }
+
+    function getAvgRating(reviews) {
+      if (!reviews.length) return "0.0";
+      const sum = reviews.reduce((acc, item) => acc + Number(item.star || 0), 0);
+      return (sum / reviews.length).toFixed(1);
+    }
+
+    function renderStars(score) {
+      const rounded = Math.round(Number(score));
+      return "★".repeat(rounded) + "☆".repeat(5 - rounded);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function enterApp(userObj) {
+      currentUser = userObj;
+      setStorageItem("msu_mala_user", JSON.stringify(userObj));
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appWrapper").classList.remove("hidden");
+      document.getElementById("currentUserDisplay").textContent = `${userObj.name} (${userObj.role})`;
+      showFeed();
+    }
+
+    function logoutApp() {
+      currentUser = null;
+      removeStorageItem("msu_mala_user");
+      document.getElementById("appWrapper").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    function renderFeed() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const enriched = SHOPS_DATA.map(shop => {
+        const reviews = loadReviews(shop);
+        return {
+          ...shop,
+          reviews,
+          avg: getAvgRating(reviews)
+        };
+      }).sort((a, b) => {
+        if (b.reviews.length !== a.reviews.length) {
+          return b.reviews.length - a.reviews.length;
+        }
+        return Number(b.avg) - Number(a.avg);
+      });
+
+      const filtered = query
+        ? enriched.filter(s => s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query))
+        : enriched;
+
+      const trendContainer = document.getElementById("trendContainer");
+      const shopGrid = document.getElementById("shopGrid");
+
+      if (!filtered.length) {
+        trendContainer.innerHTML = "";
+        shopGrid.innerHTML = `<p style="color: var(--muted);">ไม่พบร้านหมาล่าที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ</p>`;
+        return;
+      }
+
+      const topShop = !query ? filtered[0] : null;
+      const gridShops = !query ? filtered.slice(1) : filtered;
+
+      if (topShop) {
+        trendContainer.innerHTML = `
+          <div class="trend-hero" data-action="open-shop" data-shop-id="${topShop.id}">
+            <div class="pointer-events-none">
+              <div class="trend-badges">
+                <span class="badge-crown">🔥 เทรนด์อันดับ 1 ใน มมส.</span>
+                <span class="badge-zone">${escapeHtml(topShop.zone)}</span>
+              </div>
+              <h3>${escapeHtml(topShop.name)}</h3>
+              <p>${escapeHtml(topShop.desc)}</p>
+              <div class="trend-stats">
+                <span class="stat-pill"><span class="stars">${renderStars(topShop.avg)}</span> ${topShop.avg}</span>
+                <span class="stat-pill">💬 ${topShop.reviews.length} รีวิว (มากที่สุด!)</span>
+              </div>
+            </div>
+            <button type="button" class="btn-white" data-action="open-shop" data-shop-id="${topShop.id}">
+              ดูแผนที่ & รีวิว →
+            </button>
+          </div>
+        `;
+      } else {
+        trendContainer.innerHTML = "";
+      }
+
+      shopGrid.innerHTML = gridShops.map((shop, idx) => {
+        const rankNumber = !query ? idx + 2 : idx + 1;
+        return `
+          <article class="card" data-action="open-shop" data-shop-id="${shop.id}">
+            <div class="pointer-events-none">
+              <div class="card-top">
+                <span class="rank-tag">อันดับ #${rankNumber}</span>
+                <span class="zone-text">${escapeHtml(shop.zone)}</span>
+              </div>
+              <h3>${escapeHtml(shop.name)}</h3>
+              <p class="card-desc">${escapeHtml(shop.desc)}</p>
+            </div>
+            <div class="card-footer pointer-events-none">
+              <div>
+                <span class="stars">${renderStars(shop.avg)}</span>
+                <strong>${shop.avg}</strong>
+                <span style="color: var(--muted);">(${shop.reviews.length} รีวิว)</span>
+              </div>
+              <span class="open-link">เปิดร้าน →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openShop(shopId) {
+      const shop = SHOPS_DATA.find(s => s.id === Number(shopId));
+      if (!shop) return;
+
+      currentShopId = shop.id;
+      document.getElementById("feedView").classList.add("hidden");
+      document.getElementById("shopView").classList.remove("hidden");
+
+      document.getElementById("detailZone").textContent = shop.zone;
+      document.getElementById("detailName").textContent = "🌶️ " + shop.name;
+      document.getElementById("detailDesc").textContent = shop.desc;
+      document.getElementById("detailMap").src = shop.embedUrl;
+      document.getElementById("navLink").href = shop.mapUrl;
+
+      if (currentUser) {
+        document.getElementById("reviewingAsText").textContent = `${currentUser.name} (${currentUser.role})`;
+      }
+
+      selectedStar = 0;
+      updateStarUI();
+      renderShopReviews();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showFeed() {
+      currentShopId = null;
+      document.getElementById("shopView").classList.add("hidden");
+      document.getElementById("feedView").classList.remove("hidden");
+      renderFeed();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateStarUI() {
+      document.querySelectorAll("#starPicker .star-btn").forEach(btn => {
+        const val = Number(btn.dataset.star);
+        btn.classList.toggle("active", val <= selectedStar);
+      });
+    }
+
+    function renderShopReviews() {
+      const shop = SHOPS_DATA.find(s => s.id === currentShopId);
+      if (!shop) return;
+
+      const reviews = loadReviews(shop);
+      const avg = getAvgRating(reviews);
+
+      document.getElementById("detailRatingSummary").innerHTML =
+        `<span class="stars">${renderStars(avg)}</span> ${avg} / 5.0 (${reviews.length} รีวิว)`;
+      document.getElementById("reviewCountTitle").textContent = reviews.length;
+
+      const listEl = document.getElementById("reviewList");
+      if (!reviews.length) {
+        listEl.innerHTML = `<p style="color: var(--muted);">ยังไม่มีรีวิว มาเป็นคนแรกที่รีวิวร้านนี้กันเถอะ!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = reviews.slice().reverse().map((rv, revIdx) => {
+        const originalIdx = reviews.length - 1 - revIdx;
+        const isOwn = currentUser && rv.uid === currentUser.uid;
+        return `
+          <div class="review-item">
+            <div class="review-top">
+              <div>
+                <strong>${escapeHtml(rv.name)}</strong>
+                ${rv.role ? `<span class="role-pill">${escapeHtml(rv.role)}</span>` : ""}
+                ${isOwn ? `<span class="own-pill">รีวิวของคุณ</span>` : ""}
+                <span class="stars" style="margin: 0 6px;">${renderStars(rv.star)}</span>
+                <span class="spice-tag">🌶️ ${escapeHtml(rv.spice || "เผ็ดกลาง")}</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="review-date">${escapeHtml(rv.date)}</span>
+                ${isOwn ? `<button type="button" class="delete-rv-btn" data-action="delete-review" data-index="${originalIdx}" title="ลบรีวิวนี้">🗑️</button>` : ""}
+              </div>
+            </div>
+            <p>${escapeHtml(rv.text)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function initApp() {
+      // Global Click Delegation
+      document.addEventListener("click", e => {
+        const actionEl = e.target.closest("[data-action]");
+        if (!actionEl) return;
+
+        const action = actionEl.dataset.action;
+
+        if (action === "select-role") {
+          selectedRole = actionEl.dataset.role;
+          document.querySelectorAll("#roleGrid .role-btn").forEach(btn => {
+            btn.classList.toggle("active", btn === actionEl);
+          });
+        } else if (action === "quick-login") {
+          const inputName = document.getElementById("loginNameInput").value.trim();
+          enterApp({
+            uid: "user_" + Date.now(),
+            name: inputName || "นิสิต มมส. (ไม่ระบุชื่อ)",
+            role: selectedRole
+          });
+          showToast("👋 ยินดีต้อนรับเข้าสู่ หมาล่า มมส.!");
+        } else if (action === "logout") {
+          logoutApp();
+        } else if (action === "go-home") {
+          showFeed();
+        } else if (action === "open-shop") {
+          openShop(actionEl.dataset.shopId);
+        } else if (action === "copy-map") {
+          const shop = SHOPS_DATA.find(s => s.id === currentShopId);
+          if (!shop) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shop.mapUrl)
+              .then(() => showToast("📋 คัดลอกลิงก์ Google Maps เรียบร้อยแล้ว!"))
+              .catch(() => showToast("ลิงก์แผนที่: " + shop.mapUrl));
+          } else {
+            showToast("ลิงก์แผนที่: " + shop.mapUrl);
+          }
+        } else if (action === "pick-star") {
+          selectedStar = Number(actionEl.dataset.star);
+          updateStarUI();
+        } else if (action === "pick-spice") {
+          selectedSpice = actionEl.dataset.spice;
+          document.querySelectorAll("#spiceGroup .spice-btn").forEach(btn => {
+            btn.classList.toggle("active", btn === actionEl);
+          });
+        } else if (action === "delete-review") {
+          const idx = Number(actionEl.dataset.index);
+          const shop = SHOPS_DATA.find(s => s.id === currentShopId);
+          if (!shop) return;
+          const reviews = loadReviews(shop);
+          reviews.splice(idx, 1);
+          saveReviews(shop.id, reviews);
+          renderShopReviews();
+          showToast("🗑️ ลบรีวิวเรียบร้อยแล้ว");
+        }
+      });
+
+      // Login Form Submit
+      document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const nameInput = document.getElementById("loginNameInput");
+        const name = nameInput.value.trim();
+        if (!name) {
+          showToast("⚠️ กรุณากรอกชื่อเล่นก่อนเข้าใช้งานนะครับ");
+          nameInput.focus();
+          return;
+        }
+        enterApp({
+          uid: "user_" + Date.now(),
+          name,
+          role: selectedRole
+        });
+        showToast("👋 ยินดีต้อนรับคุณ " + name + "!");
+      });
+
+      // Search Input
+      document.getElementById("searchInput").addEventListener("input", renderFeed);
+
+      // Review Form Submit
+      document.getElementById("reviewForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!currentShopId || !currentUser) return;
+
+        const shop = SHOPS_DATA.find(s => s.id === currentShopId);
+        const textInput = document.getElementById("reviewText");
+        const text = textInput.value.trim();
+
+        if (!selectedStar) {
+          showToast("⚠️ กรุณาเลือกให้คะแนนดาวก่อนส่งรีวิว");
+          return;
+        }
+        if (!text) {
+          showToast("⚠️ กรุณาเขียนข้อความรีวิวก่อนนะครับ");
+          textInput.focus();
+          return;
+        }
+
+        const reviews = loadReviews(shop);
+        const now = new Date().toLocaleDateString("th-TH", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+
+        reviews.push({
+          uid: currentUser.uid,
+          name: currentUser.name,
+          role: currentUser.role,
+          star: selectedStar,
+          spice: selectedSpice,
+          text,
+          date: now
+        });
+
+        saveReviews(shop.id, reviews);
+        textInput.value = "";
+        selectedStar = 0;
+        updateStarUI();
+        renderShopReviews();
+        showToast("✅ บันทึกรีวิวเรียบร้อยแล้ว!");
+      });
+
+      // Restore previous login session if available
+      const savedUserRaw = getStorageItem("msu_mala_user");
+      if (savedUserRaw) {
+        try {
+          const parsedUser = JSON.parse(savedUserRaw);
+          if (parsedUser && parsedUser.name) {
+            enterApp(parsedUser);
+          }
+        } catch (e) {}
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
