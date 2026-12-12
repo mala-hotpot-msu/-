@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>หมาล่า มมส. | รวมร้านหมาล่า มหาวิทยาลัยมหาสารคาม</title>
+  <title>บ้านหม่าล่า IN MSU | รวมร้านหม่าล่า มหาวิทยาลัยมหาสารคาม</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #c0392b;
-      --primary-dark: #96281b;
-      --accent: #e67e22;
+      --primary: #8e1616;
+      --primary-dark: #6b0f0f;
+      --accent: #d4a359;
+      --gold-light: #f3d79b;
       --bg: #fdf6f2;
       --card-bg: #ffffff;
       --text: #2d2420;
@@ -49,7 +50,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #b8291c 0%, #e66722 100%);
+      background: radial-gradient(circle at top, #a61c1c 0%, #6b0f0f 100%);
     }
 
     .login-card {
@@ -57,27 +58,44 @@
       width: 100%;
       max-width: 440px;
       border-radius: 24px;
-      padding: 32px 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      padding: 28px 26px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       text-align: center;
+      border: 2px solid var(--accent);
     }
 
-    .login-logo {
-      font-size: 48px;
-      margin-bottom: 8px;
+    .cover-box {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #8e1616;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 10px 24px rgba(142, 22, 22, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .login-card h1 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .login-card p.subtitle {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .role-grid {
@@ -109,10 +127,11 @@
 
     /* Main Header */
     header {
-      background: linear-gradient(135deg, #b8291c 0%, #e66722 100%);
+      background: linear-gradient(135deg, #8e1616 0%, #6b0f0f 100%);
       color: #fff;
-      padding: 18px 20px;
-      box-shadow: 0 4px 16px rgba(184, 41, 28, 0.22);
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(107, 15, 15, 0.28);
+      border-bottom: 2px solid var(--accent);
     }
 
     .header-inner {
@@ -132,31 +151,53 @@
       font: inherit;
       cursor: pointer;
       text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--accent);
+      background: #8e1616;
+      flex-shrink: 0;
+    }
+
+    .header-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-btn h1 {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
+      color: var(--gold-light);
     }
 
     .brand-btn p {
-      font-size: 13px;
-      opacity: 0.9;
+      font-size: 12.5px;
+      opacity: 0.92;
     }
 
     .user-bar {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(212, 163, 89, 0.4);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 13px;
     }
 
     .logout-btn {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
+      background: rgba(212, 163, 89, 0.25);
+      color: var(--gold-light);
       border: none;
       padding: 4px 10px;
       border-radius: 999px;
@@ -167,7 +208,7 @@
     }
 
     .logout-btn:hover {
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(212, 163, 89, 0.42);
     }
 
     .container {
@@ -213,12 +254,13 @@
 
     /* Trend #1 Banner */
     .trend-hero {
-      background: linear-gradient(120deg, #b8291c 0%, #d35400 100%);
+      background: linear-gradient(120deg, #8e1616 0%, #b8291c 100%);
       color: #fff;
       border-radius: 20px;
       padding: 24px;
       margin-bottom: 24px;
-      box-shadow: 0 10px 25px rgba(184, 41, 28, 0.25);
+      border: 2px solid var(--accent);
+      box-shadow: 0 10px 25px rgba(142, 22, 22, 0.25);
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
       display: flex;
@@ -230,7 +272,7 @@
 
     .trend-hero:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(184, 41, 28, 0.32);
+      box-shadow: 0 14px 30px rgba(142, 22, 22, 0.34);
     }
 
     .trend-badges {
@@ -241,8 +283,8 @@
     }
 
     .badge-crown {
-      background: #f1c40f;
-      color: #3d2200;
+      background: var(--gold-light);
+      color: #5c0d0d;
       font-weight: 700;
       font-size: 13px;
       padding: 4px 12px;
@@ -250,7 +292,7 @@
     }
 
     .badge-zone {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       font-size: 13px;
       padding: 4px 12px;
@@ -261,11 +303,12 @@
       font-size: 26px;
       font-weight: 700;
       margin-bottom: 6px;
+      color: var(--gold-light);
     }
 
     .trend-hero p {
       font-size: 14px;
-      opacity: 0.92;
+      opacity: 0.94;
       margin-bottom: 14px;
     }
 
@@ -276,7 +319,7 @@
     }
 
     .stat-pill {
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.26);
       padding: 6px 14px;
       border-radius: 10px;
       font-size: 14px;
@@ -284,8 +327,8 @@
     }
 
     .btn-white {
-      background: #fff;
-      color: var(--primary);
+      background: var(--gold-light);
+      color: #5c0d0d;
       border: none;
       padding: 12px 22px;
       border-radius: 999px;
@@ -294,7 +337,7 @@
       font-size: 14px;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
     /* Shop Grid */
@@ -326,7 +369,7 @@
     .card:hover {
       transform: translateY(-4px);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-      border-color: #e5b8ad;
+      border-color: var(--accent);
     }
 
     .card-top {
@@ -668,9 +711,11 @@
   <!-- 1. หน้าลงชื่อเข้าใช้งาน -->
   <section id="loginScreen" class="login-wrapper">
     <div class="login-card">
-      <div class="login-logo">🌶️</div>
-      <h1>หมาล่า มมส.</h1>
-      <p class="subtitle">ลงชื่อเข้าใช้งานเพื่อดูพิกัดและเขียนรีวิวร้านหมาล่ารอบ มมส.</p>
+      <div class="cover-box">
+        <img id="loginCoverImg" src="Mala Hotpot @ MSU.webp" alt="บ้านหม่าล่า IN MSU" />
+      </div>
+      <h1>บ้านหม่าล่า IN MSU</h1>
+      <p class="subtitle">ลงชื่อเข้าใช้งานเพื่อดูพิกัดและเขียนรีวิวร้านหม่าล่ารอบ มมส.</p>
 
       <form id="loginForm">
         <div class="form-group">
@@ -694,7 +739,7 @@
         </div>
 
         <button type="submit" class="btn-primary btn-full" style="margin-bottom: 10px;">
-          เข้าสู่หน้าเว็บรวมร้านหมาล่า →
+          เข้าสู่หน้าเว็บรวมร้านหม่าล่า →
         </button>
         <button type="button" class="btn-secondary btn-full" data-action="quick-login">
           <span class="pointer-events-none">⚡ เข้าใช้งานด่วน (ไม่ระบุชื่อ)</span>
@@ -708,8 +753,13 @@
     <header>
       <div class="header-inner">
         <button type="button" class="brand-btn" data-action="go-home">
-          <h1 class="pointer-events-none">🌶️ หมาล่า มมส.</h1>
-          <p class="pointer-events-none">รวมร้านหมาล่ายอดฮิต รอบมหาวิทยาลัยมหาสารคาม</p>
+          <div class="header-logo pointer-events-none">
+            <img id="headerCoverImg" src="Mala Hotpot @ MSU.webp" alt="บ้านหม่าล่า IN MSU" />
+          </div>
+          <div class="pointer-events-none">
+            <h1>บ้านหม่าล่า IN MSU</h1>
+            <p>รวมร้านหม่าล่ายอดฮิต รอบมหาวิทยาลัยมหาสารคาม</p>
+          </div>
         </button>
 
         <div class="user-bar">
@@ -723,9 +773,9 @@
       <!-- หน้าฟีดหลัก -->
       <section id="feedView">
         <div class="feed-toolbar">
-          <h2>🔥 จัดอันดับร้านหมาล่า มมส. (ตามจำนวนรีวิว)</h2>
+          <h2>🔥 จัดอันดับร้านหม่าล่า มมส. (ตามจำนวนรีวิว)</h2>
           <div class="search-box">
-            <input type="text" id="searchInput" placeholder="ค้นหาชื่อร้านหมาล่า..." />
+            <input type="text" id="searchInput" placeholder="ค้นหาชื่อร้านหม่าล่า..." />
           </div>
         </div>
 
@@ -807,6 +857,25 @@
   <div class="toast" id="toast">ข้อความแจ้งเตือน</div>
 
   <script>
+    // โลโก้สำรองอัตโนมัติ เผื่อกรณีเปิดไฟล์คนละโฟลเดอร์หรือนามสกุลไฟล์ต่างกัน
+    const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+        <rect width="300" height="300" fill="#8e1616"/>
+        <rect x="48" y="34" width="204" height="174" fill="none" stroke="#e8c682" stroke-width="4"/>
+        <circle cx="150" cy="121" r="85" fill="none" stroke="#e8c682" stroke-width="3.5"/>
+        <path d="M78 106 L150 56 L222 106" fill="none" stroke="#e8c682" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M182 78 V62 H198 V89" fill="none" stroke="#e8c682" stroke-width="4.5"/>
+        <path d="M98 138 Q150 198 202 138 Z" fill="#a81c1c" stroke="#e8c682" stroke-width="4"/>
+        <ellipse cx="150" cy="138" rx="52" ry="12" fill="#c9302c" stroke="#e8c682" stroke-width="3.5"/>
+        <line x1="122" y1="100" x2="136" y2="142" stroke="#e8c682" stroke-width="3.5"/>
+        <line x1="150" y1="94" x2="150" y2="142" stroke="#e8c682" stroke-width="3.5"/>
+        <line x1="178" y1="100" x2="164" y2="142" stroke="#e8c682" stroke-width="3.5"/>
+        <path d="M150 182 C138 198 144 210 150 212 C156 210 162 198 150 182 Z" fill="#8e1616" stroke="#e8c682" stroke-width="3.5"/>
+        <text x="150" y="246" text-anchor="middle" fill="#e8c682" font-family="sans-serif" font-size="28" font-weight="bold">บ้านหม่าล่า</text>
+        <text x="150" y="274" text-anchor="middle" fill="#e8c682" font-family="sans-serif" font-size="16" letter-spacing="3">✦ IN MSU ✦</text>
+      </svg>
+    `);
+
     const SHOPS_DATA = [
       {
         id: 1,
@@ -876,32 +945,22 @@
     let selectedSpice = "เผ็ดกลาง";
 
     function getStorageItem(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch (e) {
-        return null;
-      }
+      try { return localStorage.getItem(key); } catch (e) { return null; }
     }
 
     function setStorageItem(key, val) {
-      try {
-        localStorage.setItem(key, val);
-      } catch (e) {}
+      try { localStorage.setItem(key, val); } catch (e) {}
     }
 
     function removeStorageItem(key) {
-      try {
-        localStorage.removeItem(key);
-      } catch (e) {}
+      try { localStorage.removeItem(key); } catch (e) {}
     }
 
     function loadReviews(shop) {
       const key = "msu_mala_rv_v2_" + shop.id;
       const saved = getStorageItem(key);
       if (saved) {
-        try {
-          return JSON.parse(saved);
-        } catch (e) {}
+        try { return JSON.parse(saved); } catch (e) {}
       }
       if (!memoryReviewsStore[key]) {
         memoryReviewsStore[key] = shop.defaultReviews.map(r => ({ ...r }));
@@ -929,11 +988,7 @@
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, ch => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[ch]));
     }
 
@@ -964,15 +1019,9 @@
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const enriched = SHOPS_DATA.map(shop => {
         const reviews = loadReviews(shop);
-        return {
-          ...shop,
-          reviews,
-          avg: getAvgRating(reviews)
-        };
+        return { ...shop, reviews, avg: getAvgRating(reviews) };
       }).sort((a, b) => {
-        if (b.reviews.length !== a.reviews.length) {
-          return b.reviews.length - a.reviews.length;
-        }
+        if (b.reviews.length !== a.reviews.length) return b.reviews.length - a.reviews.length;
         return Number(b.avg) - Number(a.avg);
       });
 
@@ -985,7 +1034,7 @@
 
       if (!filtered.length) {
         trendContainer.innerHTML = "";
-        shopGrid.innerHTML = `<p style="color: var(--muted);">ไม่พบร้านหมาล่าที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ</p>`;
+        shopGrid.innerHTML = `<p style="color: var(--muted);">ไม่พบร้านหม่าล่าที่ค้นหา ลองพิมพ์คำอื่นดูนะครับ</p>`;
         return;
       }
 
@@ -1121,8 +1170,20 @@
       }).join("");
     }
 
+    function setupCoverImages() {
+      ["loginCoverImg", "headerCoverImg"].forEach(id => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.onerror = function() {
+          this.onerror = null;
+          this.src = FALLBACK_LOGO_SVG;
+        };
+      });
+    }
+
     function initApp() {
-      // Global Click Delegation
+      setupCoverImages();
+
       document.addEventListener("click", e => {
         const actionEl = e.target.closest("[data-action]");
         if (!actionEl) return;
@@ -1141,7 +1202,7 @@
             name: inputName || "นิสิต มมส. (ไม่ระบุชื่อ)",
             role: selectedRole
           });
-          showToast("👋 ยินดีต้อนรับเข้าสู่ หมาล่า มมส.!");
+          showToast("👋 ยินดีต้อนรับเข้าสู่ บ้านหม่าล่า IN MSU!");
         } else if (action === "logout") {
           logoutApp();
         } else if (action === "go-home") {
@@ -1178,7 +1239,6 @@
         }
       });
 
-      // Login Form Submit
       document.getElementById("loginForm").addEventListener("submit", e => {
         e.preventDefault();
         const nameInput = document.getElementById("loginNameInput");
@@ -1196,10 +1256,8 @@
         showToast("👋 ยินดีต้อนรับคุณ " + name + "!");
       });
 
-      // Search Input
       document.getElementById("searchInput").addEventListener("input", renderFeed);
 
-      // Review Form Submit
       document.getElementById("reviewForm").addEventListener("submit", e => {
         e.preventDefault();
         if (!currentShopId || !currentUser) return;
@@ -1243,7 +1301,6 @@
         showToast("✅ บันทึกรีวิวเรียบร้อยแล้ว!");
       });
 
-      // Restore previous login session if available
       const savedUserRaw = getStorageItem("msu_mala_user");
       if (savedUserRaw) {
         try {
