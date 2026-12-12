@@ -274,7 +274,7 @@
       background: linear-gradient(120deg, #8e1616 0%, #b8291c 100%);
       color: #fff;
       border-radius: 20px;
-      padding: 24px;
+      padding: 22px;
       margin-bottom: 24px;
       border: 2px solid var(--accent);
       box-shadow: 0 10px 25px rgba(142, 22, 22, 0.25);
@@ -282,14 +282,41 @@
       transition: transform 0.2s, box-shadow 0.2s;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
 
     .trend-hero:hover {
       transform: translateY(-3px);
       box-shadow: 0 14px 30px rgba(142, 22, 22, 0.34);
+    }
+
+    .trend-thumb {
+      width: 170px;
+      height: 170px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold-light);
+      background: #5c0d0d;
+      flex-shrink: 0;
+    }
+
+    .trend-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .trend-content {
+      flex: 1 1 260px;
+    }
+
+    @media (max-width: 600px) {
+      .trend-thumb {
+        width: 100%;
+        height: 190px;
+      }
     }
 
     .trend-badges {
@@ -373,7 +400,7 @@
     .card {
       background: var(--card-bg);
       border-radius: 18px;
-      padding: 20px;
+      overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
       cursor: pointer;
@@ -387,6 +414,33 @@
       transform: translateY(-4px);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
       border-color: var(--accent);
+    }
+
+    .card-cover {
+      width: 100%;
+      height: 210px;
+      background: #2d2420;
+      overflow: hidden;
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-cover img {
+      transform: scale(1.04);
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
 
     .card-top {
@@ -469,6 +523,29 @@
       border: 1px solid var(--border);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
       margin-bottom: 20px;
+    }
+
+    .detail-banner {
+      width: 100%;
+      height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: #2d2420;
+      border: 1.5px solid var(--border);
+    }
+
+    .detail-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .detail-banner {
+        height: 210px;
+      }
     }
 
     .detail-header {
@@ -794,6 +871,10 @@
         <button type="button" class="back-btn" data-action="go-home">← กลับหน้าฟีดรวมร้าน</button>
 
         <div class="detail-card">
+          <div class="detail-banner">
+            <img id="detailShopImg" src="1.jpg" alt="รูปร้านหม่าล่า" />
+          </div>
+
           <div class="detail-header">
             <div>
               <span class="zone-text" id="detailZone">📍 ขามเรียง / มมส. ใหม่</span>
@@ -875,9 +956,34 @@
 
     const DEFAULT_COVER_FILE = "1.jpg";
 
+    // ตัวช่วยโหลดไฟล์รูป (ลอง .jpg -> .png -> .webp ให้อัตโนมัติ)
+    function handleSmartImgError(imgEl) {
+      const base = imgEl.dataset.base;
+      const step = Number(imgEl.dataset.step || 0);
+      const exts = [".jpg", ".png", ".webp", ".jpeg"];
+      if (base && step + 1 < exts.length) {
+        imgEl.dataset.step = step + 1;
+        imgEl.src = base + exts[step + 1];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_LOGO_SVG;
+      }
+    }
+
+    function applySmartImage(imgEl, baseName) {
+      if (!imgEl) return;
+      imgEl.dataset.base = baseName;
+      imgEl.dataset.step = 0;
+      imgEl.onerror = function() {
+        handleSmartImgError(this);
+      };
+      imgEl.src = baseName + ".jpg";
+    }
+
     const SHOPS_DATA = [
       {
         id: 1,
+        imageBase: "2",
         name: "มาหาหมาล่า",
         zone: "📍 ขามเรียง / มมส. ใหม่",
         desc: "หมาล่าตักชั่งขีด น้ำซุปเข้มข้นหอมเครื่องเทศจีน วัตถุดิบหลากหลาย ราคานิสิต",
@@ -891,6 +997,7 @@
       },
       {
         id: 2,
+        imageBase: "3",
         name: "ละมุนลิ้น",
         zone: "📍 ขามเรียง / มมส. ใหม่",
         desc: "ซุปกระดูกหมูกลมกล่อมคู่ซุปหมาล่าเผ็ดชา น้ำจิ้มสูตรเด็ดปรุงได้ตามใจชอบ",
@@ -903,6 +1010,7 @@
       },
       {
         id: 3,
+        imageBase: "4",
         name: "SOOD'S MALA",
         zone: "📍 ขามเรียง / มมส. ใหม่",
         desc: "ร้านหมาล่าบรรยากาศดี เครื่องแน่น ฟองเต้าหู้ม้วนและเส้นมันหนึบคือทีเด็ด",
@@ -914,6 +1022,7 @@
       },
       {
         id: 4,
+        imageBase: "5",
         name: "19th ฉงเมาไท่ หม่าล่า",
         zone: "📍 ขามเรียง / มมส. ใหม่",
         desc: "สไตล์เสฉวนแท้ๆ หอมพริกฮวาเจียว เผ็ดชาถึงใจ เลือกระดับความเผ็ดได้",
@@ -925,6 +1034,7 @@
       },
       {
         id: 5,
+        imageBase: "6",
         name: "ร้านเต่าซ่า หม่าล่าทั่ง",
         zone: "📍 ขามเรียง / มมส. ใหม่",
         desc: "หม่าล่าทั่งสุดฮิตของชาว มมส. ซุปนัวเข้มข้น ของสดเติมตลอด อิ่มคุ้มสบายกระเป๋า",
@@ -954,17 +1064,8 @@
       try { localStorage.removeItem(key); } catch (e) {}
     }
 
-    function applyImageWithFallback(imgEl, srcUrl) {
-      if (!imgEl) return;
-      imgEl.onerror = function() {
-        this.onerror = null;
-        this.src = FALLBACK_LOGO_SVG;
-      };
-      imgEl.src = srcUrl || DEFAULT_COVER_FILE;
-    }
-
     function loadReviews(shop) {
-      const key = "msu_mala_rv_v5_" + shop.id;
+      const key = "msu_mala_rv_v6_" + shop.id;
       const saved = getStorageItem(key);
       if (saved) {
         try { return JSON.parse(saved); } catch (e) {}
@@ -977,7 +1078,7 @@
     }
 
     function saveReviews(shopId, reviews) {
-      const key = "msu_mala_rv_v5_" + shopId;
+      const key = "msu_mala_rv_v6_" + shopId;
       memoryReviewsStore[key] = reviews;
       setStorageItem(key, JSON.stringify(reviews));
     }
@@ -1008,20 +1109,20 @@
 
     function enterApp(userObj) {
       currentUser = userObj;
-      setStorageItem("msu_mala_user_v5", JSON.stringify(userObj));
+      setStorageItem("msu_mala_user_v6", JSON.stringify(userObj));
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("appWrapper").classList.remove("hidden");
       document.getElementById("currentUserDisplay").textContent = `${userObj.name} (${userObj.role})`;
 
-      applyImageWithFallback(document.getElementById("headerUserAvatar"), DEFAULT_COVER_FILE);
-      applyImageWithFallback(document.getElementById("reviewingAvatarImg"), DEFAULT_COVER_FILE);
+      applySmartImage(document.getElementById("headerUserAvatar"), "1");
+      applySmartImage(document.getElementById("reviewingAvatarImg"), "1");
 
       showFeed();
     }
 
     function logoutApp() {
       currentUser = null;
-      removeStorageItem("msu_mala_user_v5");
+      removeStorageItem("msu_mala_user_v6");
       document.getElementById("appWrapper").classList.add("hidden");
       document.getElementById("loginScreen").classList.remove("hidden");
     }
@@ -1055,7 +1156,10 @@
       if (topShop) {
         trendContainer.innerHTML = `
           <div class="trend-hero" data-action="open-shop" data-shop-id="${topShop.id}">
-            <div class="pointer-events-none">
+            <div class="trend-thumb pointer-events-none">
+              <img src="${topShop.imageBase}.jpg" data-base="${topShop.imageBase}" data-step="0" onerror="handleSmartImgError(this)" alt="${escapeHtml(topShop.name)}" />
+            </div>
+            <div class="trend-content pointer-events-none">
               <div class="trend-badges">
                 <span class="badge-crown">🔥 เทรนด์อันดับ 1 ใน มมส.</span>
                 <span class="badge-zone">${escapeHtml(topShop.zone)}</span>
@@ -1080,21 +1184,26 @@
         const rankNumber = !query ? idx + 2 : idx + 1;
         return `
           <article class="card" data-action="open-shop" data-shop-id="${shop.id}">
-            <div class="pointer-events-none">
-              <div class="card-top">
-                <span class="rank-tag">อันดับ #${rankNumber}</span>
-                <span class="zone-text">${escapeHtml(shop.zone)}</span>
-              </div>
-              <h3>${escapeHtml(shop.name)}</h3>
-              <p class="card-desc">${escapeHtml(shop.desc)}</p>
+            <div class="card-cover pointer-events-none">
+              <img src="${shop.imageBase}.jpg" data-base="${shop.imageBase}" data-step="0" onerror="handleSmartImgError(this)" alt="${escapeHtml(shop.name)}" />
             </div>
-            <div class="card-footer pointer-events-none">
+            <div class="card-body pointer-events-none">
               <div>
-                <span class="stars">${renderStars(shop.avg)}</span>
-                <strong>${shop.avg}</strong>
-                <span style="color: var(--muted);">(${shop.reviews.length} รีวิว)</span>
+                <div class="card-top">
+                  <span class="rank-tag">อันดับ #${rankNumber}</span>
+                  <span class="zone-text">${escapeHtml(shop.zone)}</span>
+                </div>
+                <h3>${escapeHtml(shop.name)}</h3>
+                <p class="card-desc">${escapeHtml(shop.desc)}</p>
               </div>
-              <span class="open-link">เปิดร้าน →</span>
+              <div class="card-footer">
+                <div>
+                  <span class="stars">${renderStars(shop.avg)}</span>
+                  <strong>${shop.avg}</strong>
+                  <span style="color: var(--muted);">(${shop.reviews.length} รีวิว)</span>
+                </div>
+                <span class="open-link">เปิดร้าน →</span>
+              </div>
             </div>
           </article>
         `;
@@ -1109,6 +1218,7 @@
       document.getElementById("feedView").classList.add("hidden");
       document.getElementById("shopView").classList.remove("hidden");
 
+      applySmartImage(document.getElementById("detailShopImg"), shop.imageBase);
       document.getElementById("detailZone").textContent = shop.zone;
       document.getElementById("detailName").textContent = "🌶️ " + shop.name;
       document.getElementById("detailDesc").textContent = shop.desc;
@@ -1117,7 +1227,7 @@
 
       if (currentUser) {
         document.getElementById("reviewingAsText").textContent = `${currentUser.name} (${currentUser.role})`;
-        applyImageWithFallback(document.getElementById("reviewingAvatarImg"), DEFAULT_COVER_FILE);
+        applySmartImage(document.getElementById("reviewingAvatarImg"), "1");
       }
 
       selectedStar = 0;
@@ -1165,7 +1275,7 @@
           <div class="review-item">
             <div class="review-top">
               <div class="reviewer-meta">
-                <img class="review-avatar" src="${DEFAULT_COVER_FILE}" onerror="this.onerror=null;this.src='${FALLBACK_LOGO_SVG}'" alt="avatar" />
+                <img class="review-avatar" src="1.jpg" data-base="1" data-step="0" onerror="handleSmartImgError(this)" alt="avatar" />
                 <strong>${escapeHtml(rv.name)}</strong>
                 ${rv.role ? `<span class="role-pill">${escapeHtml(rv.role)}</span>` : ""}
                 ${isOwn ? `<span class="own-pill">รีวิวของคุณ</span>` : ""}
@@ -1183,8 +1293,8 @@
     }
 
     function initApp() {
-      applyImageWithFallback(document.getElementById("loginCoverImg"), DEFAULT_COVER_FILE);
-      applyImageWithFallback(document.getElementById("headerCoverImg"), DEFAULT_COVER_FILE);
+      applySmartImage(document.getElementById("loginCoverImg"), "1");
+      applySmartImage(document.getElementById("headerCoverImg"), "1");
 
       // Global Click Delegation
       document.addEventListener("click", e => {
@@ -1302,7 +1412,7 @@
       });
 
       // Restore previous session
-      const savedUserRaw = getStorageItem("msu_mala_user_v5");
+      const savedUserRaw = getStorageItem("msu_mala_user_v6");
       if (savedUserRaw) {
         try {
           const parsedUser = JSON.parse(savedUserRaw);
