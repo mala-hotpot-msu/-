@@ -65,9 +65,9 @@
     }
 
     .cover-box {
-      width: 170px;
-      height: 170px;
-      margin: 0 auto 14px;
+      width: 165px;
+      height: 165px;
+      margin: 0 auto 12px;
       border-radius: 22px;
       overflow: hidden;
       background: #8e1616;
@@ -95,14 +95,14 @@
     .login-card p.subtitle {
       font-size: 13.5px;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .role-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .role-btn {
@@ -188,11 +188,28 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(212, 163, 89, 0.4);
-      padding: 6px 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      padding: 5px 14px 5px 6px;
       border-radius: 999px;
       font-size: 13px;
+    }
+
+    .user-avatar-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-light);
+      background: #8e1616;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .logout-btn {
@@ -579,42 +596,24 @@
       transform: scale(1.15);
     }
 
-    .spice-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .spice-btn {
-      background: #faf4f0;
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .spice-btn.active {
-      background: #fdecea;
-      border-color: var(--primary);
-      color: var(--primary);
-      font-weight: 600;
-    }
-
     /* Review List */
     .reviewer-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       background: #fdf3ee;
       border: 1px solid var(--border);
       padding: 6px 12px;
-      border-radius: 10px;
+      border-radius: 999px;
       font-size: 13px;
       margin-bottom: 14px;
+    }
+
+    .reviewer-badge img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
     .review-item {
@@ -636,13 +635,27 @@
       margin-bottom: 6px;
     }
 
+    .reviewer-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .review-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+    }
+
     .role-pill {
       background: #f0ebe8;
       color: var(--muted);
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 999px;
-      margin-left: 4px;
     }
 
     .own-pill {
@@ -651,16 +664,6 @@
       font-size: 11px;
       font-weight: 600;
       padding: 2px 8px;
-      border-radius: 999px;
-      margin-left: 4px;
-    }
-
-    .spice-tag {
-      background: #fff3e6;
-      color: #d35400;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 10px;
       border-radius: 999px;
     }
 
@@ -712,7 +715,7 @@
   <section id="loginScreen" class="login-wrapper">
     <div class="login-card">
       <div class="cover-box">
-        <img id="loginCoverImg" src="Mala Hotpot @ MSU.webp" alt="บ้านหม่าล่า IN MSU" />
+        <img id="loginCoverImg" src="1.jpg" alt="บ้านหม่าล่า IN MSU" />
       </div>
       <h1>บ้านหม่าล่า IN MSU</h1>
       <p class="subtitle">ลงชื่อเข้าใช้งานเพื่อดูพิกัดและเขียนรีวิวร้านหม่าล่ารอบ มมส.</p>
@@ -754,7 +757,7 @@
       <div class="header-inner">
         <button type="button" class="brand-btn" data-action="go-home">
           <div class="header-logo pointer-events-none">
-            <img id="headerCoverImg" src="Mala Hotpot @ MSU.webp" alt="บ้านหม่าล่า IN MSU" />
+            <img id="headerCoverImg" src="1.jpg" alt="บ้านหม่าล่า IN MSU" />
           </div>
           <div class="pointer-events-none">
             <h1>บ้านหม่าล่า IN MSU</h1>
@@ -763,6 +766,9 @@
         </button>
 
         <div class="user-bar">
+          <div class="user-avatar-sm">
+            <img id="headerUserAvatar" src="1.jpg" alt="โปรไฟล์ผู้ใช้" />
+          </div>
           <span id="currentUserDisplay">🎓 นิสิต มมส.</span>
           <button type="button" class="logout-btn" data-action="logout">🚪 เปลี่ยนชื่อ</button>
         </div>
@@ -812,6 +818,7 @@
         <div class="detail-card">
           <h3 style="margin-bottom: 10px;">✍️ เขียนรีวิวร้านนี้</h3>
           <div class="reviewer-badge">
+            <img id="reviewingAvatarImg" src="1.jpg" alt="โปรไฟล์ผู้รีวิว" />
             <span>กำลังรีวิวในชื่อ:</span>
             <strong id="reviewingAsText">ผู้ใช้งาน</strong>
           </div>
@@ -825,15 +832,6 @@
                 <button type="button" class="star-btn" data-action="pick-star" data-star="3">★</button>
                 <button type="button" class="star-btn" data-action="pick-star" data-star="4">★</button>
                 <button type="button" class="star-btn" data-action="pick-star" data-star="5">★</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>ระดับความเผ็ดชา</label>
-              <div class="spice-group" id="spiceGroup">
-                <button type="button" class="spice-btn" data-action="pick-spice" data-spice="เผ็ดน้อย">🌶️ เผ็ดน้อย</button>
-                <button type="button" class="spice-btn active" data-action="pick-spice" data-spice="เผ็ดกลาง">🌶️🌶️ เผ็ดกลาง</button>
-                <button type="button" class="spice-btn" data-action="pick-spice" data-spice="เผ็ดชาลิ้น">🌶️🌶️🌶️ เผ็ดชาลิ้น</button>
               </div>
             </div>
 
@@ -857,7 +855,6 @@
   <div class="toast" id="toast">ข้อความแจ้งเตือน</div>
 
   <script>
-    // โลโก้สำรองอัตโนมัติ เผื่อกรณีเปิดไฟล์คนละโฟลเดอร์หรือนามสกุลไฟล์ต่างกัน
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
         <rect width="300" height="300" fill="#8e1616"/>
@@ -876,6 +873,8 @@
       </svg>
     `);
 
+    const DEFAULT_COVER_FILE = "1.jpg";
+
     const SHOPS_DATA = [
       {
         id: 1,
@@ -885,9 +884,9 @@
         mapUrl: "https://maps.app.goo.gl/LpgsZc14BpLCQJfRA",
         embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3830.7090846573296!2d103.26041158749696!3d16.235388926009133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a30f3ece86ed%3A0xb2f87a1d9dd35054!2z4Lih4Liy4Lir4Liy4Lir4Lih4LmI4Liy4Lil4LmI4LiyIE1haGEgTWFsYSDmnaXorr8g6bq76L6jICjguKrguLLguILguLIyKQ!5e0!3m2!1sen!2sth!4v1797070968264!5m2!1sen!2sth",
         defaultReviews: [
-          { uid: "seed1", name: "เด็กหอขามเรียง", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดกลาง", text: "น้ำซุปกระดูกหมูผสมหมาล่าคือนัวมาก ฟองเต้าหู้ม้วนดีสุดๆ", date: "10 ธ.ค. 2569" },
-          { uid: "seed2", name: "สายกินดึก มมส.", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดชาลิ้น", text: "ของเติมตลอด สะอาด น้ำจิ้มปรุงเองได้ตามใจชอบ", date: "11 ธ.ค. 2569" },
-          { uid: "seed3", name: "นิสิตวิทยา", role: "🎓 นิสิต มมส.", star: 4, spice: "เผ็ดกลาง", text: "ราคาไม่แรง อิ่มกำลังดี ไปช่วงเย็นคนจะเยอะหน่อย", date: "12 ธ.ค. 2569" }
+          { uid: "seed1", name: "เด็กหอขามเรียง", role: "🎓 นิสิต มมส.", star: 5, text: "น้ำซุปกระดูกหมูผสมหมาล่าคือนัวมาก ฟองเต้าหู้ม้วนดีสุดๆ", date: "10 ธ.ค. 2569" },
+          { uid: "seed2", name: "สายกินดึก มมส.", role: "🎓 นิสิต มมส.", star: 5, text: "ของเติมตลอด สะอาด น้ำจิ้มปรุงเองได้ตามใจชอบ", date: "11 ธ.ค. 2569" },
+          { uid: "seed3", name: "นิสิตวิทยา", role: "🎓 นิสิต มมส.", star: 4, text: "ราคาไม่แรง อิ่มกำลังดี ไปช่วงเย็นคนจะเยอะหน่อย", date: "12 ธ.ค. 2569" }
         ]
       },
       {
@@ -898,8 +897,8 @@
         mapUrl: "https://maps.app.goo.gl/Ndo3wspLxAMxfmhd9",
         embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d677.1373858808473!2d103.24316131765876!3d16.247793075678175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a3762eaa9dbb%3A0xcdbb798fb61b3472!2z4LiV4Lil4Liy4LiU4LmA4LiX4Lio4Lia4Liy4Lil4LiC4Liy4Lih4LmA4Lij4Li14Lii4LiH!5e0!3m2!1sen!2sth!4v1797071006199!5m2!1sen!2sth",
         defaultReviews: [
-          { uid: "seed4", name: "Ploy_MSU", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดน้อย", text: "ซุปละมุนสมชื่อร้านเลยค่ะ ซดคล่องคอมาก หมูสามชั้นสไลซ์ดีงาม", date: "9 ธ.ค. 2569" },
-          { uid: "seed5", name: "ก้องภพ", role: "💼 บุคลากร", star: 5, spice: "เผ็ดกลาง", text: "ร้านประจำหลังเลิกเรียน น้ำจิ้มงาขาวเด็ดจริง", date: "11 ธ.ค. 2569" }
+          { uid: "seed4", name: "Ploy_MSU", role: "🎓 นิสิต มมส.", star: 5, text: "ซุปละมุนสมชื่อร้านเลยค่ะ ซดคล่องคอมาก หมูสามชั้นสไลซ์ดีงาม", date: "9 ธ.ค. 2569" },
+          { uid: "seed5", name: "ก้องภพ", role: "💼 บุคลากร", star: 5, text: "ร้านประจำหลังเลิกเรียน น้ำจิ้มงาขาวเด็ดจริง", date: "11 ธ.ค. 2569" }
         ]
       },
       {
@@ -910,7 +909,7 @@
         mapUrl: "https://maps.app.goo.gl/uiJsPe8cZqNNq3WP8",
         embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d569.3933746912877!2d103.2387648601227!3d16.250909154823105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a302a4207a17%3A0x182c5727b55fd81e!2sSOOD%20MALA!5e0!3m2!1sen!2sth!4v1797071051207!5m2!1sen!2sth",
         defaultReviews: [
-          { uid: "seed6", name: "ตี๋เล็ก", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดชาลิ้น", text: "เส้นมันหนึบกับซุปหมาล่าน้ำข้นคือที่สุด แนะนำเลยครับ", date: "10 ธ.ค. 2569" }
+          { uid: "seed6", name: "ตี๋เล็ก", role: "🎓 นิสิต มมส.", star: 5, text: "เส้นมันหนึบกับซุปหมาล่าน้ำข้นคือที่สุด แนะนำเลยครับ", date: "10 ธ.ค. 2569" }
         ]
       },
       {
@@ -921,7 +920,7 @@
         mapUrl: "https://maps.app.goo.gl/TJG4TBxjaqqrpKWB7",
         embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3830.6428695945724!2d103.25551047579474!3d16.238789634875594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a30b5ab3fa41%3A0x1601b81860cedc99!2zMTl0aCDguInguIfguYDguKHguLLguYTguJfguYgg4Lir4Lih4LmI4Liy4Lil4LmI4Liy!5e0!3m2!1sen!2sth!4v1797071084534!5m2!1sen!2sth",
         defaultReviews: [
-          { uid: "seed7", name: "สายชาลิ้น", role: "🍜 บุคคลทั่วไป", star: 4, spice: "เผ็ดชาลิ้น", text: "พริกฮวาเจียวหอมสะใจมาก ใครชอบสไตล์เสฉวนแท้ๆ ต้องมาลอง", date: "8 ธ.ค. 2569" }
+          { uid: "seed7", name: "สายชาลิ้น", role: "🍜 บุคคลทั่วไป", star: 4, text: "พริกฮวาเจียวหอมสะใจมาก ใครชอบสไตล์เสฉวนแท้ๆ ต้องมาลอง", date: "8 ธ.ค. 2569" }
         ]
       },
       {
@@ -932,7 +931,7 @@
         mapUrl: "https://maps.app.goo.gl/AcexuAb7BpSL628S8",
         embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3830.392816828008!2d103.23598407579408!3d16.251625734527483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a743298fd38b%3A0x790b7a58954bbb56!2z4Lij4LmJ4Liy4LiZ4LmA4LiV4LmI4Liy4LiL4LmI4LiyIOC4q-C4oeC5iOC4suC4peC5iOC4suC4l-C4seC5iOC4hw!5e0!3m2!1sen!2sth!4v1797071118681!5m2!1sen!2sth",
         defaultReviews: [
-          { uid: "seed8", name: "เด็กบัญชี", role: "🎓 นิสิต มมส.", star: 5, spice: "เผ็ดกลาง", text: "ตักเพลินมาก ราคาน่ารัก เหมาะกับช่วงสิ้นเดือนสุดๆ", date: "9 ธ.ค. 2569" }
+          { uid: "seed8", name: "เด็กบัญชี", role: "🎓 นิสิต มมส.", star: 5, text: "ตักเพลินมาก ราคาน่ารัก เหมาะกับช่วงสิ้นเดือนสุดๆ", date: "9 ธ.ค. 2569" }
         ]
       }
     ];
@@ -942,7 +941,6 @@
     let selectedRole = "🎓 นิสิต มมส.";
     let currentShopId = null;
     let selectedStar = 0;
-    let selectedSpice = "เผ็ดกลาง";
 
     function getStorageItem(key) {
       try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -956,8 +954,17 @@
       try { localStorage.removeItem(key); } catch (e) {}
     }
 
+    function applyImageWithFallback(imgEl, srcUrl) {
+      if (!imgEl) return;
+      imgEl.onerror = function() {
+        this.onerror = null;
+        this.src = FALLBACK_LOGO_SVG;
+      };
+      imgEl.src = srcUrl || DEFAULT_COVER_FILE;
+    }
+
     function loadReviews(shop) {
-      const key = "msu_mala_rv_v2_" + shop.id;
+      const key = "msu_mala_rv_v5_" + shop.id;
       const saved = getStorageItem(key);
       if (saved) {
         try { return JSON.parse(saved); } catch (e) {}
@@ -970,7 +977,7 @@
     }
 
     function saveReviews(shopId, reviews) {
-      const key = "msu_mala_rv_v2_" + shopId;
+      const key = "msu_mala_rv_v5_" + shopId;
       memoryReviewsStore[key] = reviews;
       setStorageItem(key, JSON.stringify(reviews));
     }
@@ -1001,16 +1008,20 @@
 
     function enterApp(userObj) {
       currentUser = userObj;
-      setStorageItem("msu_mala_user", JSON.stringify(userObj));
+      setStorageItem("msu_mala_user_v5", JSON.stringify(userObj));
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("appWrapper").classList.remove("hidden");
       document.getElementById("currentUserDisplay").textContent = `${userObj.name} (${userObj.role})`;
+
+      applyImageWithFallback(document.getElementById("headerUserAvatar"), DEFAULT_COVER_FILE);
+      applyImageWithFallback(document.getElementById("reviewingAvatarImg"), DEFAULT_COVER_FILE);
+
       showFeed();
     }
 
     function logoutApp() {
       currentUser = null;
-      removeStorageItem("msu_mala_user");
+      removeStorageItem("msu_mala_user_v5");
       document.getElementById("appWrapper").classList.add("hidden");
       document.getElementById("loginScreen").classList.remove("hidden");
     }
@@ -1106,6 +1117,7 @@
 
       if (currentUser) {
         document.getElementById("reviewingAsText").textContent = `${currentUser.name} (${currentUser.role})`;
+        applyImageWithFallback(document.getElementById("reviewingAvatarImg"), DEFAULT_COVER_FILE);
       }
 
       selectedStar = 0;
@@ -1152,38 +1164,29 @@
         return `
           <div class="review-item">
             <div class="review-top">
-              <div>
+              <div class="reviewer-meta">
+                <img class="review-avatar" src="${DEFAULT_COVER_FILE}" onerror="this.onerror=null;this.src='${FALLBACK_LOGO_SVG}'" alt="avatar" />
                 <strong>${escapeHtml(rv.name)}</strong>
                 ${rv.role ? `<span class="role-pill">${escapeHtml(rv.role)}</span>` : ""}
                 ${isOwn ? `<span class="own-pill">รีวิวของคุณ</span>` : ""}
-                <span class="stars" style="margin: 0 6px;">${renderStars(rv.star)}</span>
-                <span class="spice-tag">🌶️ ${escapeHtml(rv.spice || "เผ็ดกลาง")}</span>
+                <span class="stars">${renderStars(rv.star)}</span>
               </div>
               <div style="display: flex; align-items: center; gap: 6px;">
                 <span class="review-date">${escapeHtml(rv.date)}</span>
                 ${isOwn ? `<button type="button" class="delete-rv-btn" data-action="delete-review" data-index="${originalIdx}" title="ลบรีวิวนี้">🗑️</button>` : ""}
               </div>
             </div>
-            <p>${escapeHtml(rv.text)}</p>
+            <p style="padding-left: 34px;">${escapeHtml(rv.text)}</p>
           </div>
         `;
       }).join("");
     }
 
-    function setupCoverImages() {
-      ["loginCoverImg", "headerCoverImg"].forEach(id => {
-        const img = document.getElementById(id);
-        if (!img) return;
-        img.onerror = function() {
-          this.onerror = null;
-          this.src = FALLBACK_LOGO_SVG;
-        };
-      });
-    }
-
     function initApp() {
-      setupCoverImages();
+      applyImageWithFallback(document.getElementById("loginCoverImg"), DEFAULT_COVER_FILE);
+      applyImageWithFallback(document.getElementById("headerCoverImg"), DEFAULT_COVER_FILE);
 
+      // Global Click Delegation
       document.addEventListener("click", e => {
         const actionEl = e.target.closest("[data-action]");
         if (!actionEl) return;
@@ -1222,11 +1225,6 @@
         } else if (action === "pick-star") {
           selectedStar = Number(actionEl.dataset.star);
           updateStarUI();
-        } else if (action === "pick-spice") {
-          selectedSpice = actionEl.dataset.spice;
-          document.querySelectorAll("#spiceGroup .spice-btn").forEach(btn => {
-            btn.classList.toggle("active", btn === actionEl);
-          });
         } else if (action === "delete-review") {
           const idx = Number(actionEl.dataset.index);
           const shop = SHOPS_DATA.find(s => s.id === currentShopId);
@@ -1239,6 +1237,7 @@
         }
       });
 
+      // Login Form Submit
       document.getElementById("loginForm").addEventListener("submit", e => {
         e.preventDefault();
         const nameInput = document.getElementById("loginNameInput");
@@ -1256,8 +1255,10 @@
         showToast("👋 ยินดีต้อนรับคุณ " + name + "!");
       });
 
+      // Search Input
       document.getElementById("searchInput").addEventListener("input", renderFeed);
 
+      // Review Form Submit
       document.getElementById("reviewForm").addEventListener("submit", e => {
         e.preventDefault();
         if (!currentShopId || !currentUser) return;
@@ -1288,7 +1289,6 @@
           name: currentUser.name,
           role: currentUser.role,
           star: selectedStar,
-          spice: selectedSpice,
           text,
           date: now
         });
@@ -1301,7 +1301,8 @@
         showToast("✅ บันทึกรีวิวเรียบร้อยแล้ว!");
       });
 
-      const savedUserRaw = getStorageItem("msu_mala_user");
+      // Restore previous session
+      const savedUserRaw = getStorageItem("msu_mala_user_v5");
       if (savedUserRaw) {
         try {
           const parsedUser = JSON.parse(savedUserRaw);
